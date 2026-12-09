@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jejak Pewarisan Sifat: Dari DNA hingga Hukum Mendel — IPA SMP Fase D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       RESET & PALET WARNA HANGAT CERAH REDUP (NYAMAN DI MATA SISWA SMP)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #FCF9F2;
+      --bg-left: #F4EFE6;
+      --bg-right: #F7F4EC;
+      --bg-header: #EFE9DD;
+      --bg-card: #FFFDF9;
+      --bg-sage: #E4EDE6;
+      --border-thin: #D5CEC0;
+      --border-strong: #8C7E6A;
+      --text-primary: #231F1A;
+      --text-secondary: #584E40;
+      --accent-blue: #2E5E8A;
+      --accent-terracotta: #C86D3B;
+      --accent-sage: #3B7355;
+      --accent-plum: #A84A6B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       TATA LETAK 4 BLOK RAPAT PRESISI PENUH LAYAR (CSS GRID 100vw x 100vh)
+       ========================================================================= */
+    .app-grid {
+      display: grid;
+      width: 100vw;
+      height: 100vh;
+      grid-template-columns: 275px minmax(0, 1fr) 345px;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+    }
+
+    /* BLOK 1: HEADER NAVIGASI ATAS */
+    .block-top {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-thin);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-row-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-thin);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background-color: var(--accent-blue);
+      color: #FFFDF9;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .phase-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-sage);
+      color: #254D37;
+      border: 1px solid #B7CBBF;
+      white-space: nowrap;
+    }
+
+    .module-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mod-tab {
+      border: 1px solid var(--border-thin);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mod-tab:hover {
+      background-color: #F7F2E7;
+      border-color: var(--border-strong);
+    }
+
+    .mod-tab.active {
+      background-color: var(--accent-blue);
+      color: #FFFDF9;
+      border-color: #224668;
+    }
+
+    .mod-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: rgba(35, 31, 26, 0.08);
+    }
+
+    .mod-tab.active .mod-num {
+      background-color: rgba(255, 253, 249, 0.22);
+      color: #FFFDF9;
+    }
+
+    .header-row-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 14px;
+      background-color: #F6F1E6;
+      gap: 10px;
+    }
+
+    .submenu-list {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sub-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-thin);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sub-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .sub-btn.active {
+      background-color: var(--bg-sage);
+      color: #1F422E;
+      border-color: var(--accent-sage);
+    }
+
+    .active-stage-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .stage-badge {
+      padding: 2px 8px;
+      border-radius: 5px;
+      background-color: #F3E3D8;
+      color: #8A441E;
+      border: 1px solid #DFB89F;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    /* BLOK 2: PANEL KIRI (KONTROL ANIMASI & KETERANGAN RINGKAS) */
+    .block-left {
+      grid-column: 1;
+      grid-row: 2;
+      width: 275px;
+      background-color: var(--bg-left);
+      border-right: 1px solid var(--border-thin);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 9px;
+    }
+
+    .panel-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-thin);
+      border-radius: 8px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .panel-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid #EAE3D5;
+      padding-bottom: 4px;
+    }
+
+    .playback-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .ctrl-btn {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-thin);
+      background-color: #F8F4EC;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      background-color: #EDE6D8;
+      border-color: var(--border-strong);
+    }
+
+    .ctrl-btn.primary {
+      background-color: var(--accent-sage);
+      color: #FFFDF9;
+      border-color: #2B573F;
+    }
+
+    .ctrl-btn.primary.paused {
+      background-color: var(--accent-terracotta);
+      border-color: #9E5026;
+    }
+
+    .speed-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 2px;
+    }
+
+    .speed-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .step-buttons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .step-num-btn {
+      flex: 1 1 42px;
+      padding: 4px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-thin);
+      background-color: #F8F4EC;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .step-num-btn.active {
+      background-color: var(--accent-blue);
+      color: #FFFDF9;
+      border-color: #214566;
+    }
+
+    .explore-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .explore-opt {
+      width: 100%;
+      text-align: left;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-thin);
+      background-color: #F9F6EE;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .explore-opt:hover {
+      border-color: var(--border-strong);
+    }
+
+    .explore-opt.active {
+      background-color: var(--bg-sage);
+      border-color: var(--accent-sage);
+      color: #1D3E2B;
+      font-weight: 700;
+    }
+
+    .toggle-check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 3px 2px;
+    }
+
+    .toggle-check-label input {
+      accent-color: var(--accent-blue);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    /* Punnett Mini Interaktif di Panel Kiri */
+    .punnett-2x2 {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr;
+      gap: 4px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+
+    .p2-head {
+      background-color: #EBE4D6;
+      border-radius: 4px;
+      padding: 5px 2px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .p2-cell {
+      padding: 5px 3px;
+      border-radius: 5px;
+      border: 1px solid var(--border-thin);
+      background-color: #FCF9F2;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .p2-cell.active {
+      background-color: var(--accent-blue);
+      color: #FFFDF9;
+      border-color: #1D3F5E;
+    }
+
+    .summary-card {
+      background-color: #FBF8F1;
+      border: 1px solid #DDD5C5;
+      border-radius: 8px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1px dashed #E4DDD0;
+      padding-bottom: 3px;
+    }
+
+    .summary-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .summary-val {
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-align: right;
+      font-size: 11.5px;
+    }
+
+    .left-footer {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-thin);
+      text-align: center;
+      color: rgba(88, 78, 64, 0.62);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* BLOK 3: KANVAS SIMULASI TENGAH */
+    .block-center {
+      grid-column: 2;
+      grid-row: 2;
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #sim-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    svg text {
+      user-select: none;
+    }
+
+    /* BLOK 4: PANEL KANAN (PENJELASAN KONSEP & TAMPILAN MODE SCROLL) */
+    .block-right {
+      grid-column: 3;
+      grid-row: 2;
+      width: 345px;
+      background-color: var(--bg-right);
+      border-left: 1px solid var(--border-thin);
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .concept-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-thin);
+      border-radius: 9px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .concept-card.sage-card {
+      background-color: #EEF4EF;
+      border-color: #C3D4C8;
+    }
+
+    .concept-card.amber-card {
+      background-color: #FBF1E8;
+      border-color: #E4C4AA;
+    }
+
+    .concept-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(140, 126, 106, 0.22);
+      padding-bottom: 5px;
+    }
+
+    .sage-card .concept-heading {
+      color: #25523A;
+    }
+
+    .amber-card .concept-heading {
+      color: #9A481E;
+    }
+
+    .concept-body {
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid rgba(35, 31, 26, 0.25);
+    }
+
+    /* Custom scrollbar lembut */
+    .block-left::-webkit-scrollbar,
+    .block-right::-webkit-scrollbar {
+      width: 6px;
+    }
+    .block-left::-webkit-scrollbar-track,
+    .block-right::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .block-left::-webkit-scrollbar-thumb,
+    .block-right::-webkit-scrollbar-thumb {
+      background: #CFC6B6;
+      border-radius: 999px;
+    }
+
+    /* Responsif layar sempit agar tetap rapi dan dapat diakses */
+    @media (max-width: 1024px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+      .app-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 460px auto;
+        height: auto;
+        overflow: visible;
+      }
+      .block-left {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-thin);
+      }
+      .block-center {
+        grid-column: 1;
+        grid-row: 3;
+        height: 460px;
+      }
+      .block-right {
+        grid-column: 1;
+        grid-row: 4;
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border-thin);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-grid">
+
+    <!-- =====================================================================
+         BLOK 1: HEADER NAVIGASI ATAS (4 MODUL & SUBMENU)
+         ===================================================================== -->
+    <header class="block-top">
+      <div class="header-row-main">
+        <div class="brand-group">
+          <div class="brand-badge-icon" aria-hidden="true">DNA</div>
+          <div class="brand-title-wrap">
+            <h1 class="brand-title">Jejak Pewarisan Sifat: Dari DNA hingga Hukum Mendel</h1>
+            <span class="phase-pill">IPA SMP • Fase D</span>
+          </div>
+        </div>
+
+        <nav class="module-tabs" aria-label="Navigasi Modul Utama">
+          <button id="mod-btn-0" class="mod-tab active" onclick="selectModule(0)">
+            <span class="mod-num">1</span>
+            <span>Materi Genetik</span>
+          </button>
+          <button id="mod-btn-1" class="mod-tab" onclick="selectModule(1)">
+            <span class="mod-num">2</span>
+            <span>Pembelahan Sel</span>
+          </button>
+          <button id="mod-btn-2" class="mod-tab" onclick="selectModule(2)">
+            <span class="mod-num">3</span>
+            <span>Hukum Mendel</span>
+          </button>
+          <button id="mod-btn-3" class="mod-tab" onclick="selectModule(3)">
+            <span class="mod-num">4</span>
+            <span>Genetika Manusia</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-row-sub">
+        <div id="submenu-container" class="submenu-list"></div>
+        <div class="active-stage-indicator">
+          <span id="header-step-badge" class="stage-badge">Tahap 1 / 4</span>
+          <span id="header-step-name">Tangga Berpilin (Heliks Ganda)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         BLOK 2: PANEL KIRI (KONTROL ANIMASI & KETERANGAN RINGKAS)
+         ===================================================================== -->
+    <aside class="block-left">
+
+      <!-- Kontrol Pemutaran -->
+      <section class="panel-box">
+        <div class="panel-box-title">Kontrol Pemutaran Animasi</div>
+        <div class="playback-grid">
+          <button id="btn-play" class="ctrl-btn primary" onclick="togglePlay()">
+            <span id="play-icon">❚❚</span>
+            <span id="play-text">Jeda</span>
+          </button>
+          <button class="ctrl-btn" onclick="resetSim()">
+            <span>↺</span>
+            <span>Reset</span>
+          </button>
+          <button class="ctrl-btn" onclick="prevStep()">
+            <span>◀</span>
+            <span>Sebelumnya</span>
+          </button>
+          <button class="ctrl-btn" onclick="nextStep()">
+            <span>Berikutnya</span>
+            <span>▶</span>
+          </button>
+        </div>
+
+        <div class="speed-row">
+          <div class="speed-header">
+            <span>Kecepatan Animasi</span>
+            <span id="speed-label">1.0x</span>
+          </div>
+          <input id="speed-slider" type="range" min="0.5" max="2.0" step="0.25" value="1.0" oninput="setSpeed(this.value)" />
+        </div>
+
+        <div class="panel-box-title" style="margin-top: 2px;">Pilih Tahap Langsung</div>
+        <div id="step-buttons-wrap" class="step-buttons-wrap"></div>
+      </section>
+
+      <!-- Kontrol Eksplorasi Khusus Sub-Modul -->
+      <section class="panel-box">
+        <div id="explore-box-title" class="panel-box-title">Kontrol Eksplorasi</div>
+        <div id="explore-controls-container" class="explore-btn-group"></div>
+      </section>
+
+      <!-- Keterangan Ringkas Animasi -->
+      <section class="summary-card">
+        <div class="panel-box-title">Keterangan Ringkas Animasi</div>
+        <div class="summary-row">
+          <span class="summary-label">Status Tahap</span>
+          <span id="sum-stage" class="summary-val">Tahap 1 dari 4</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Kromosom / Kode</span>
+          <span id="sum-chrom" class="summary-val">46 Kromosom (2n)</span>
+        </div>
+        <p id="sum-action" style="color: var(--text-primary); font-size: 12px; line-height: 1.45; margin-top: 2px;"></p>
+      </section>
+
+      <!-- Catatan Kaki di Dasar Panel Kiri -->
+      <footer class="left-footer">
+        Genetika - Zulaikah &amp; Eko
+      </footer>
+    </aside>
+
+    <!-- =====================================================================
+         BLOK 3: KANVAS SIMULASI ANIMASI TENGAH (SVG PRESISI 820 x 560)
+         ===================================================================== -->
+    <main class="block-center">
+      <svg id="sim-svg" viewBox="0 0 820 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kanvas Simulasi Genetika IPA SMP">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E5E8A" />
+          </marker>
+          <marker id="arr-terra" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#C86D3B" />
+          </marker>
+          <marker id="arr-sage" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B7355" />
+          </marker>
+          <marker id="arr-plum" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A84A6B" />
+          </marker>
+          <marker id="arr-slate" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#584E40" />
+          </marker>
+        </defs>
+        <g id="svg-bg"></g>
+        <g id="svg-main"></g>
+        <g id="svg-labels"></g>
+      </svg>
+    </main>
+
+    <!-- =====================================================================
+         BLOK 4: PANEL KANAN (PENJELASAN KONSEP & TAMPILAN MODE SCROLL)
+         ===================================================================== -->
+    <aside class="block-right">
+
+      <!-- 1. Penjelasan Konsep & Proses Tahap Aktif -->
+      <article class="concept-card">
+        <div class="concept-heading">
+          <span>1. Penjelasan Konsep &amp; Proses</span>
+        </div>
+        <div id="right-concept-body" class="concept-body"></div>
+      </article>
+
+      <!-- 2. Panduan Membaca Tampilan Simulasi -->
+      <article class="concept-card">
+        <div class="concept-heading">
+          <span>2. Panduan Membaca Tampilan</span>
+        </div>
+        <div id="right-legend-body" class="concept-body"></div>
+      </article>
+
+      <!-- 3. Analogi Sehari-hari untuk Siswa SMP -->
+      <article class="concept-card sage-card">
+        <div class="concept-heading">
+          <span>3. Analogi Sehari-hari (Mudah Dipahami)</span>
+        </div>
+        <div id="right-analogy-body" class="concept-body"></div>
+      </article>
+
+      <!-- 4. Kotak Khusus Luruskan Miskonsepsi! -->
+      <article class="concept-card amber-card">
+        <div class="concept-heading">
+          <span>4. Luruskan Miskonsepsi!</span>
+        </div>
+        <div id="right-misconception-body" class="concept-body"></div>
+      </article>
+
+    </aside>
+
+  </div>
+
+  <!-- =========================================================================
+       LOGIKA SIMULASI, DATA KURIKULUM SMP & MESIN RENDERING VEKTOR SVG
+       ========================================================================= -->
+  <script>
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, v);
+      }
+      return el;
+    }
+
+    /**
+     * Helper Kotak Label SVG Presisi (CTML Spatial Contiguity & Signaling):
+     * - Latar #FFFDF9, garis tepi #8C7E6A, sudut membulat rx="6", teks tebal gelap 12px
+     * - Ukuran lebar dihitung presisi agar selalu lebih lebar dari teks di dalamnya
+     * - Garis penunjuk dan titik ujung langsung menunjuk objek pada viewBox 820x560
+     */
+    function drawPrecisionLabel(parent, {
+      text,
+      x,
+      y,
+      tx = null,
+      ty = null,
+      borderColor = '#8C7E6A',
+      dotColor = '#2E5E8A',
+      bgColor = '#FFFDF9',
+      textColor = '#231F1A'
+    }) {
+      const width = Math.round(text.length * 7.1 + 22);
+      const height = 25;
+      const rx = 6;
+
+      // Jaga agar kotak tidak pernah keluar dari batas viewBox 820 x 560
+      const cx = Math.max(width / 2 + 8, Math.min(812 - width / 2, x));
+      const cy = Math.max(height / 2 + 8, Math.min(552 - height / 2, y));
+
+      const g = svgEl('g');
+
+      if (tx !== null && ty !== null) {
+        const dx = tx - cx;
+        const dy = ty - cy;
+        let sx = cx;
+        let sy = cy;
+
+        if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+          const halfW = width / 2;
+          const halfH = height / 2;
+          const scaleX = Math.abs(dx) > 0 ? halfW / Math.abs(dx) : Infinity;
+          const scaleY = Math.abs(dy) > 0 ? halfH / Math.abs(dy) : Infinity;
+          const tEdge = Math.min(scaleX, scaleY);
+          sx = cx + dx * tEdge;
+          sy = cy + dy * tEdge;
+        }
+
+        g.appendChild(svgEl('line', {
+          x1: sx.toFixed(1),
+          y1: sy.toFixed(1),
+          x2: tx.toFixed(1),
+          y2: ty.toFixed(1),
+          stroke: dotColor,
+          'stroke-width': '1.8',
+          'stroke-linecap': 'round'
+        }));
+
+        g.appendChild(svgEl('circle', {
+          cx: tx.toFixed(1),
+          cy: ty.toFixed(1),
+          r: '5',
+          fill: '#FFFDF9',
+          opacity: '0.92'
+        }));
+
+        g.appendChild(svgEl('circle', {
+          cx: tx.toFixed(1),
+          cy: ty.toFixed(1),
+          r: '3.2',
+          fill: dotColor
+        }));
+      }
+
+      g.appendChild(svgEl('rect', {
+        x: (cx - width / 2).toFixed(1),
+        y: (cy - height / 2).toFixed(1),
+        width,
+        height,
+        rx,
+        ry: rx,
+        fill: bgColor,
+        stroke: borderColor,
+        'stroke-width': '1.6'
+      }));
+
+      const txt = svgEl('text', {
+        x: cx.toFixed(1),
+        y: cy.toFixed(1),
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'font-size': '12',
+        'font-weight': '700',
+        fill: textColor
+      });
+      txt.textContent = text;
+      g.appendChild(txt);
+
+      parent.appendChild(g);
+    }
+
+    function drawMiniPill(parent, { text, x, y, bgColor = '#2E5E8A', textColor = '#FFFDF9' }) {
+      const w = Math.max(28, Math.round(text.length * 7.2 + 14));
+      const h = 21;
+      const g = svgEl('g');
+      g.appendChild(svgEl('rect', {
+        x: (x - w / 2).toFixed(1),
+        y: (y - h / 2).toFixed(1),
+        width: w,
+        height: h,
+        rx: 5,
+        fill: bgColor
+      }));
+      const t = svgEl('text', {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'font-size': '11',
+        'font-weight': '700',
+        fill: textColor
+      });
+      t.textContent = text;
+      g.appendChild(t);
+      parent.appendChild(g);
+    }
+
+    // =========================================================================
+    // DATA MATERI KURIKULUM IPA SMP (FASE D) — 4 MODUL, 8 SUB-MODUL
+    // =========================================================================
+    const MODULES = [
+      // =====================================================================
+      // MODUL 1: MATERI GENETIK (DNA & KROMOSOM)
+      // =====================================================================
+      {
+        id: 'mod1',
+        name: 'Materi Genetik',
+        submodes: [
+          {
+            id: '1A',
+            title: '1A. Struktur DNA (Heliks Ganda)',
+            misconception: 'DNA dan gen bukanlah dua benda terpisah. <strong>Gen</strong> adalah potongan atau segmen tertentu pada untai panjang <strong>DNA</strong> yang membawa perintah untuk satu sifat tubuh tertentu (misalnya bentuk cuping telinga atau warna iris mata).',
+            legend: [
+              { color: '#C86D3B', text: '<strong>Pita Terakota:</strong> Tulang punggung gula deoksiribosa dan gugus fosfat.' },
+              { color: '#2E5E8A', text: '<strong>Biru &amp; Merah Muda (A–T):</strong> Pasangan Adenin dan Timin (2 ikatan hidrogen).' },
+              { color: '#3B7355', text: '<strong>Hijau Sage &amp; Emas (G–C):</strong> Pasangan Guanin dan Sitosin (3 ikatan hidrogen).' }
+            ],
+            steps: [
+              {
+                name: 'Tangga Berpilin (Heliks Ganda)',
+                chromInfo: 'Untai Ganda DNA',
+                summary: 'Molekul DNA tersusun atas dua pita panjang yang saling terpilin membentuk heliks ganda di dalam inti sel.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Di dalam inti setiap sel tubuh kita tersimpan molekul pembawa informasi sifat bernama <strong>DNA</strong> (<em>Deoxyribonucleic Acid</em>). Bentuknya menyerupai tangga tali yang terpilin memutar, sehingga disebut <strong>heliks ganda</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Kedua sisi "tiang tangga" tersusun atas rantai <strong>gula deoksiribosa</strong> dan <strong>gugus fosfat</strong> yang kuat melindungi kode rahasia sifat makhluk hidup di bagian tengahnya.</p>
+                `,
+                analogy: 'Bayangkan DNA seperti <strong>buku resep rahasia keluarga</strong> yang disimpan aman di ruang kepala sekolah (inti sel). Tiang tangganya adalah sampul tebal yang menjaga agar isi resep di dalamnya tidak rusak.'
+              },
+              {
+                name: 'Pasangan Basa Nitrogen (A–T & G–C)',
+                chromInfo: '4 Huruf Kode DNA',
+                summary: 'Anak tangga DNA dibentuk oleh pasangan basa tetap: Adenin (A) dengan Timin (T), serta Guanin (G) dengan Sitosin (C).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Bagian "anak tangga" di tengah DNA terdiri atas pasangan empat jenis <strong>basa nitrogen</strong>. Pasangannya selalu tetap: <strong>Adenin (A)</strong> selalu berpasangan dengan <strong>Timin (T)</strong> melalui <strong>2 ikatan hidrogen</strong>, sedangkan <strong>Guanin (G)</strong> selalu berpasangan dengan <strong>Sitosin (C)</strong> melalui <strong>3 ikatan hidrogen</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Aturan pasangan tetap ini memastikan urutan kode sifat tidak tertukar atau berubah saat sel memperbanyak diri.</p>
+                `,
+                analogy: 'Pasangan basa A–T dan G–C bekerja persis seperti <strong>kunci dan gembok yang pas</strong>. Kunci A hanya dapat masuk ke gembok T, dan kunci G hanya cocok dengan gembok C.'
+              },
+              {
+                name: 'Pita Antiparalel (Berlawanan Arah)',
+                chromInfo: 'Arah 5\'→3\' & 3\'→5\'',
+                summary: 'Kedua pita DNA berjalan sejajar tetapi berlawanan arah (5\'→3\' dan 3\'→5\') agar basa di tengah saling mengunci.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Kedua pita gula-fosfat pada DNA tidak menghadap ke arah yang sama, melainkan <strong>berlawanan arah (antiparalel)</strong>. Pita sebelah kiri membentang dari ujung <strong>5\' ke 3\'</strong> (atas ke bawah), sedangkan pita sebelah kanan membentang dari ujung <strong>3\' ke 5\'</strong> (bawah ke atas).</p>
+                  <p><strong>Mengapa ini penting?</strong> Susunan berlawanan arah membuat gugus basa nitrogen saling berhadapan pada sudut yang tepat sehingga ikatan hidrogen di tengah terkunci stabil.</p>
+                `,
+                analogy: 'Sama seperti <strong>jalan raya dua jalur berlawanan arah</strong>: jalur kiri mengarah ke selatan dan jalur kanan mengarah ke utara sehingga posisinya sejajar dan teratur.'
+              },
+              {
+                name: 'Unit Nukleotida Penyusun DNA',
+                chromInfo: 'Fosfat + Gula + Basa',
+                summary: 'Satu potongan terkecil DNA disebut nukleotida, terdiri dari 1 gugus fosfat, 1 gula deoksiribosa, dan 1 basa nitrogen.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Jika kita memperbesar satu mata rantai penyusun DNA, kita akan melihat satuan terkecil yang disebut <strong>nukleotida</strong>. Setiap satu nukleotida tersusun atas tiga komponen utama: <strong>1 gugus fosfat</strong>, <strong>1 molekul gula deoksiribosa</strong>, dan <strong>1 basa nitrogen</strong> (A, T, G, atau C).</p>
+                  <p><strong>Mengapa ini penting?</strong> Jutaan nukleotida yang tersambung memanjang membentuk kalimat kode genetik yang menentukan ciri setiap makhluk hidup.</p>
+                `,
+                analogy: 'Nukleotida ibarat <strong>satu keping balok susun (LEGO)</strong>. Satu keping terdiri dari tiga bagian menyatu, dan jutaan keping yang disambung membentuk bangunan DNA utuh.'
+              }
+            ]
+          },
+          {
+            id: '1B',
+            title: '1B. Replikasi DNA & Pengemasan Kromosom',
+            misconception: '<strong>Kromatin</strong> dan <strong>kromosom</strong> tersusun dari bahan yang sama persis (DNA yang melilit protein histon). Perbedaannya hanya pada tingkat kerapatan gulungannya: kromatin terurai longgar saat sel beraktivitas, sedangkan kromosom memadat rapat saat sel hendak membelah.',
+            legend: [
+              { color: '#2E5E8A', text: '<strong>Pita Biru Slate:</strong> Untai DNA induk (cetakan lama) & serat DNA.' },
+              { color: '#3B7355', text: '<strong>Pita Hijau Sage:</strong> Untai DNA baru hasil penyusunan DNA Polimerase.' },
+              { color: '#C86D3B', text: '<strong>Bola Terakota:</strong> Enzim Helikase & protein penggulung Histon.' }
+            ],
+            steps: [
+              {
+                name: 'Pembukaan Ritsleting DNA (Helikase)',
+                chromInfo: 'Tahap Replikasi 1',
+                summary: 'Enzim Helikase memutus ikatan hidrogen di tengah DNA sehingga kedua pita berpisah seperti ritsleting terbuka.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Sebelum sel membelah, seluruh DNA harus digandakan agar sel anakan mendapat salinan lengkap. Proses diawali oleh <strong>enzim Helikase</strong> yang bergerak membuka ikatan hidrogen di bagian tengah DNA sehingga kedua pita terpisah.</p>
+                  <p><strong>Mengapa ini penting?</strong> Terbukanya kedua pita membuat urutan basa nitrogen di dalamnya terbaca dan siap dijadikan cetakan.</p>
+                `,
+                analogy: 'Enzim Helikase bekerja persis seperti <strong>kepala ritsleting jaket</strong> yang ditarik sehingga gigi kiri dan gigi kanan jaket terbuka terpisah.'
+              },
+              {
+                name: 'Penyusunan Pita Baru (Semikonservatif)',
+                chromInfo: '2 DNA Kembar Identik',
+                summary: 'Enzim DNA Polimerase memasangkan nukleotida baru pada masing-masing pita lama hingga terbentuk 2 DNA kembar.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> <strong>Enzim DNA Polimerase</strong> merangkai nukleotida baru yang cocok dengan cetakan pita lama (A dipasangkan dengan T, G dengan C). Hasil akhirnya adalah <strong>2 molekul DNA kembar</strong>, masing-masing membawa <strong>1 pita lama + 1 pita baru</strong> (<em>replikasi semikonservatif</em>).</p>
+                  <p><strong>Mengapa ini penting?</strong> Cara penyalinan ini menjaga keakuratan informasi genetik dari satu generasi sel ke generasi berikutnya.</p>
+                `,
+                analogy: 'Seperti membelah dua sisi ritsleting jaket lalu memasangkan sisi baru pada masing-masing bagian sehingga kini kamu memiliki <strong>dua jaket kembar identik</strong>.'
+              },
+              {
+                name: 'Pelilitan pada Histon (Nukleosom & Kromatin)',
+                chromInfo: 'Panjang DNA ~2 Meter',
+                summary: 'Untai DNA panjang dililitkan pada bola protein Histon membentuk Nukleosom dan benang halus Kromatin.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Jika dibentangkan lurus, DNA di dalam satu sel manusia panjangnya mencapai sekitar <strong>2 meter</strong>! Agar muat di dalam inti sel yang sangat kecil, benang DNA dililitkan rapi mengelilingi bola-bola <strong>protein Histon</strong> membentuk satuan <strong>nukleosom</strong> yang tersusun menjadi serat <strong>kromatin</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Penggulungan ini mencegah benang DNA kusut atau putus sekaligus memudahkan sel membaca gen saat beraktivitas normal.</p>
+                `,
+                analogy: 'Nukleosom bekerja seperti <strong>benang layangan yang digulung rapi pada kelos kayu</strong> agar benang yang sangat panjang tidak kusut.'
+              },
+              {
+                name: 'Memadat Menjadi Kromosom X',
+                chromInfo: '2 Kromatid + Sentromer',
+                summary: 'Saat sel siap membelah, serat kromatin menggulung super rapat menjadi kromosom berbentuk huruf X.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Ketika sel bersiap untuk membelah, benang kromatin menggulung super rapat dan menebal membentuk <strong>kromosom</strong>. Karena DNA sudah digandakan sebelumnya, setiap kromosom terdiri atas <strong>2 kromatid saudara</strong> (salinan kembar) yang terikat di bagian tengah bernama <strong>sentromer</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Paket padat berbentuk X memudahkan sel membagi materi genetik secara adil tanpa tercecer.</p>
+                `,
+                analogy: 'Kromosom ibarat <strong>buku-buku catatan yang sudah diikat rapi dalam kardus pindahan</strong> supaya mudah dibagi dua saat pindah ruangan.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // =====================================================================
+      // MODUL 2: PEMBELAHAN SEL (MITOSIS & MEIOSIS)
+      // =====================================================================
+      {
+        id: 'mod2',
+        name: 'Pembelahan Sel',
+        submodes: [
+          {
+            id: '2A',
+            title: '2A. Mitosis (Perbanyakan Sel Tubuh, 2n = 4)',
+            misconception: 'Mitosis <strong>TIDAK mengurangi</strong> jumlah kromosom. Sel induk diploid (<strong>2n</strong>) membelah satu kali menjadi dua sel anakan yang tetap diploid (<strong>2n</strong>) dan sifatnya identik dengan sel induk.',
+            legend: [
+              { color: '#2E5E8A', text: '<strong>Kromosom Biru Slate:</strong> Kromosom yang berasal dari induk jantan (Ayah).' },
+              { color: '#A84A6B', text: '<strong>Kromosom Plum/Magenta:</strong> Kromosom yang berasal dari induk betina (Ibu).' },
+              { color: '#C86D3B', text: '<strong>Garis Terakota:</strong> Benang spindel penarik kromosom dari sentrosom.' }
+            ],
+            steps: [
+              {
+                name: 'Interfase (Persiapan & Duplikasi DNA)',
+                chromInfo: '2n = 4 (Duplikasi DNA)',
+                summary: 'Sel tumbuh membesar dan menggandakan seluruh DNA di dalam inti sel sebelum pembelahan dimulai.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Pada fase persiapan (<strong>Interfase</strong>), sel tubuh (contoh sel model dengan <strong>2n = 4 kromosom</strong>) tumbuh membesar dan menggandakan seluruh untai DNA-nya. Materi genetik masih berbentuk benang halus kromatin di dalam membran inti yang utuh.</p>
+                  <p><strong>Mengapa ini penting?</strong> Penggandaan ini menyiapkan dua perangkat DNA lengkap agar kedua sel anakan nanti tidak kekurangan materi genetik.</p>
+                `,
+                analogy: 'Seperti <strong>memfotokopi seluruh lembar catatan</strong> terlebih dahulu sebelum dibagikan kepada dua siswa berbeda.'
+              },
+              {
+                name: 'Profase (Kromatin Memadat & Spindel Terbentuk)',
+                chromInfo: '4 Kromosom Ganda',
+                summary: 'Benang kromatin memadat menjadi 4 kromosom ganda, membran inti melebur, dan benang spindel terbentuk.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Benang kromatin menggulung rapat menjadi <strong>4 kromosom ganda</strong> (masing-masing terdiri dari dua kromatid saudara). Membran inti sel mulai melebur menghilang, sementara <strong>sentrosom</strong> bergerak ke dua kutub berlawanan dan memancarkan <strong>benang spindel</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Meleburnya membran inti membuka jalan agar benang spindel dapat menjangkau dan mengatur kromosom.</p>
+                `,
+                analogy: 'Benang spindel berperan seperti <strong>tali penarik derek</strong> yang disiapkan di sisi kiri dan sisi kanan sel.'
+              },
+              {
+                name: 'Metafase (Berjajar di Bidang Ekuator)',
+                chromInfo: '4 Kromosom di Tengah Sel',
+                summary: 'Keempat kromosom ganda berbaris lurus satu per satu tepat di garis tengah sel (bidang ekuator).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Benang spindel menempel pada <strong>sentromer</strong> setiap kromosom dan mengarahkan keempat kromosom ganda untuk berjajar rapi <strong>satu per satu</strong> tepat di garis tengah sel yang disebut <strong>bidang ekuator</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Barisan lurus di tengah memastikan pembagian kromatid saudara ke kiri dan ke kanan berlangsung seimbang.</p>
+                `,
+                analogy: 'Seperti <strong>siswa berbaris lurus di garis tengah lapangan upacara</strong> sebelum dibagi menjadi dua barisan sama banyak.'
+              },
+              {
+                name: 'Anafase (Kromatid Saudara Berpisah)',
+                chromInfo: '4 ke Kiri, 4 ke Kanan',
+                summary: 'Sentromer membelah dan kromatid saudara (salinan kembar) ditarik berpisah menuju dua kutub berlawanan.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Bagian tengah pengikat (sentromer) membelah dua. Benang spindel memendek dan menarik <strong>kromatid saudara</strong> berpisah menuju dua kutub sel yang berlawanan: 4 kromosom tunggal bergerak ke kutub kiri dan 4 kromosom tunggal bergerak ke kutub kanan.</p>
+                  <p><strong>Mengapa ini penting?</strong> Setiap kutub kini menerima satu salinan lengkap dari keempat jenis kromosom.</p>
+                `,
+                analogy: 'Lembar asli dan lembar fotokopi ditarik ke dua meja berbeda sehingga setiap meja mendapat satu paket lengkap.'
+              },
+              {
+                name: 'Telofase & Sitokinesis (2 Sel Diploid Identik)',
+                chromInfo: '2 Sel Anakan (2n = 4)',
+                summary: 'Membran inti terbentuk kembali dan sel membelah menjadi 2 sel anakan diploid (2n = 4) yang identik.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Di masing-masing kutub, kromosom kembali mengendur dan dibungkus oleh <strong>membran inti baru</strong> (<em>Telofase</em>). Selanjutnya, sitoplasma sel melekuk dan terbagi dua (<em>Sitokinesis</em>), menghasilkan <strong>2 sel anakan diploid (2n = 4)</strong> yang sifatnya <strong>identik</strong> dengan sel induk.</p>
+                  <p><strong>Mengapa ini penting?</strong> Mitosis berperan dalam pertumbuhan tinggi badan serta memperbaiki jaringan kulit yang terluka.</p>
+                `,
+                analogy: 'Satu sel induk membelah menjadi <strong>dua sel anak kembar identik</strong> dengan jumlah kromosom tetap utuh (2n = 4).'
+              }
+            ]
+          },
+          {
+            id: '2B',
+            title: '2B. Meiosis (Pembentukan Sel Kelamin, 2n = 4 → n = 2)',
+            misconception: 'Meiosis berlangsung dalam <strong>DUA kali pembelahan berturut-turut</strong> (Meiosis I dan Meiosis II), tetapi penggandaan DNA hanya terjadi <strong>SATU kali</strong> di awal. Itulah sebabnya jumlah kromosom sel kelamin berkurang menjadi separuhnya (<strong>2n → n</strong>).',
+            legend: [
+              { color: '#2E5E8A', text: '<strong>Kromosom Biru Slate:</strong> Kromosom homolog dari pihak Ayah.' },
+              { color: '#A84A6B', text: '<strong>Kromosom Plum/Magenta:</strong> Kromosom homolog dari pihak Ibu.' },
+              { color: '#3B7355', text: '<strong>Ujung Bertukar Warna:</strong> Hasil pindah silang (crossing-over) antar kromosom homolog.' }
+            ],
+            steps: [
+              {
+                name: 'Interfase (Penggandaan Awal Satu Kali)',
+                chromInfo: '2n = 4 (1x Duplikasi)',
+                summary: 'Sel induk kelamin (2n = 4) menggandakan DNA satu kali saja sebelum memasuki pembelahan Meiosis I.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Di dalam organ reproduksi (testis atau ovarium), sel induk kelamin diploid (<strong>2n = 4</strong>) menggandakan DNA-nya <strong>satu kali saja</strong> pada tahap Interfase sebelum memulai rangkaian pembelahan meiosis.</p>
+                  <p><strong>Mengapa ini penting?</strong> Karena DNA hanya digandakan sekali tetapi sel akan membelah dua kali, jumlah kromosom di akhir proses akan berkurang menjadi setengahnya.</p>
+                `,
+                analogy: 'Menyiapkan satu kali salinan cadangan untuk kemudian dibagi ke dalam empat sel kelamin (gamet).'
+              },
+              {
+                name: 'Profase I (Pasangan Homolog & Pindah Silang)',
+                chromInfo: '2 Pasang Homolog (Tetrad)',
+                summary: 'Kromosom homolog dari Ayah dan Ibu berpasangan rapat serta bertukar potongan gen (pindah silang).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> <strong>Kromosom homolog</strong> (pasangan kromosom dari Ayah dan Ibu yang memiliki ukuran dan jenis gen sama) saling berdekatan membentuk pasangan rapat. Pada saat berdekatan, lengan kromosom bertukar sebagian potongan ujungnya yang disebut <strong>pindah silang (<em>crossing-over</em>)</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pindah silang menciptakan kombinasi sifat baru sehingga kakak-beradik kandung tidak memiliki wajah yang sama persis.</p>
+                `,
+                analogy: 'Seperti dua teman bertukar beberapa lembar halaman catatan warna-warni sehingga tercipta kombinasi buku baru yang unik.'
+              },
+              {
+                name: 'Metafase I & Anafase I (Homolog Berpisah)',
+                chromInfo: '2n = 4 → n = 2 (Ganda)',
+                summary: 'Pasangan kromosom homolog berjajar berpasangan di tengah, lalu kromosom homolog ditarik berpisah.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Pasangan kromosom homolog berjajar <strong>berpasangan</strong> di bidang ekuator (<em>Metafase I</em>). Kemudian pada <em>Anafase I</em>, <strong>kromosom homolog berpisah</strong> menuju kutub yang berlawanan, sementara kromatid saudara masih tetap menempel pada sentromernya.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pada tahap inilah jumlah set kromosom berkurang separuh (dari 2 set diploid menjadi 1 set haploid).</p>
+                `,
+                analogy: 'Sepasang sepatu kiri (Ayah) dan kanan (Ibu) dipisahkan ke dua kotak berbeda; setiap kotak kini hanya berisi setengah jumlah awal.'
+              },
+              {
+                name: 'Meiosis II (Pemisahan Kromatid Saudara)',
+                chromInfo: 'Tanpa Duplikasi Ulang',
+                summary: 'Kedua sel membelah untuk kedua kalinya tanpa duplikasi DNA; kromatid saudara berpisah ke kutub.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> <strong>Tanpa menggandakan DNA lagi</strong>, kedua sel hasil Meiosis I langsung memasuki pembelahan kedua (<strong>Meiosis II</strong>). Kali ini, <strong>kromatid saudara</strong> yang masih menempel ditarik berpisah menuju kutub berlawanan pada masing-masing sel.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pembelahan kedua ini memisahkan salinan kromatid menjadi kromosom tunggal di dalam sel kelamin.</p>
+                `,
+                analogy: 'Proses Meiosis II berjalan mirip pembelahan mitosis, tetapi berlangsung pada dua sel yang jumlah kromosomnya sudah setengah.'
+              },
+              {
+                name: 'Hasil Akhir: 4 Sel Kelamin Haploid (n = 2)',
+                chromInfo: '4 Gamet Haploid (n = 2)',
+                summary: 'Terbentuk 4 sel kelamin (sperma atau sel telur) haploid (n = 2) dengan kombinasi sifat yang bervariasi.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Pada akhir Meiosis II, terbentuk <strong>4 sel gamet (sel kelamin)</strong> yang masing-masing bersifat <strong>haploid (n = 2)</strong> atau membawa setengah jumlah kromosom induk dengan kombinasi alel yang berbeda-beda.</p>
+                  <p><strong>Mengapa ini penting?</strong> Saat sel sperma (n) bertemu sel telur (n) dalam pembuahan, jumlah kromosom kembali utuh menjadi diploid (2n)!</p>
+                `,
+                analogy: 'Setengah kromosom dari Ayah (n) + setengah dari Ibu (n) = anak dengan jumlah kromosom utuh (2n)!'
+              }
+            ]
+          }
+        ]
+      },
+
+      // =====================================================================
+      // MODUL 3: HUKUM MENDEL (PERSILANGAN)
+      // =====================================================================
+      {
+        id: 'mod3',
+        name: 'Hukum Mendel',
+        submodes: [
+          {
+            id: '3A',
+            title: '3A. Persilangan Monohibrid (1 Sifat Beda)',
+            misconception: 'Sifat resesif (batang pendek <strong>t</strong> atau bunga putih <strong>u</strong>) <strong>TIDAK hilang atau melebur</strong> pada generasi F1. Alel resesif hanya tertutupi sementara oleh alel dominan dan dapat muncul kembali pada generasi F2.',
+            legend: [
+              { color: '#3B7355', text: '<strong>Alel Dominan (T atau U):</strong> Sifat yang muncul menutupi pasangannya (Tinggi / Ungu).' },
+              { color: '#C86D3B', text: '<strong>Alel Resesif (t atau u):</strong> Sifat yang baru tampak jika berpasangan sesama resesif (tt / uu).' },
+              { color: '#2E5E8A', text: '<strong>Kotak Punnett 2×2:</strong> Klik kotak di panel kiri untuk menyorot kombinasi F2.' }
+            ],
+            steps: [
+              {
+                name: 'Induk Galur Murni (Parental / P)',
+                chromInfo: 'Homozigot (TT × tt)',
+                summary: 'Persilangan dua induk tanaman kacang ercis galur murni dengan satu sifat beda yang kontras.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Gregor Mendel menyilangkan dua tanaman kacang ercis galur murni dengan satu sifat beda, misalnya <strong>batang tinggi (TT)</strong> dengan <strong>batang pendek (tt)</strong> (atau <strong>bunga ungu UU</strong> dengan <strong>bunga putih uu</strong>). Huruf kapital menunjukkan <strong>alel dominan</strong>, sedangkan huruf kecil menunjukkan <strong>alel resesif</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Induk galur murni (<em>homozigot</em>) memastikan setiap induk hanya mewariskan satu jenis alel pada awal percobaan.</p>
+                `,
+                analogy: '<strong>Genotipe</strong> adalah kode huruf gen di dalam sel (TT atau tt), sedangkan <strong>Fenotipe</strong> adalah sifat fisik yang terlihat oleh mata kita (Batang Tinggi atau Pendek).'
+              },
+              {
+                name: 'Segregasi Gamet & Keturunan Pertama (F1)',
+                chromInfo: 'F1: 100% Heterozigot',
+                summary: 'Pasangan alel berpisah saat pembentukan gamet (Hukum I Mendel) dan menghasilkan F1 100% bersifat dominan.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Sesuai <strong>Hukum I Mendel (Hukum Segregasi)</strong>, pasangan alel berpisah secara bebas saat pembentukan sel kelamin (gamet). Induk dominan menghasilkan gamet huruf kapital, sedangkan induk resesif menghasilkan gamet huruf kecil. Saat bertemu, seluruh keturunan pertama (<strong>F1</strong>) bergenotipe <strong>heterozigot (Tt / Uu)</strong> dan <strong>100% menampakkan sifat dominan</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Alel dominan menutupi ekspresi alel resesif pada generasi F1.</p>
+                `,
+                analogy: 'Seperti menyalakan <strong>lampu sorot terang (T)</strong> di samping <strong>lilin kecil (t)</strong>: cahaya ruangan tampak terang benderang, tetapi lilin kecil tetap ada di sana.'
+              },
+              {
+                name: 'Persilangan Sesama F1 (Hukum Segregasi)',
+                chromInfo: 'Gamet 50% Dominan : 50% Resesif',
+                summary: 'Tanaman F1 (heterozigot) menghasilkan dua macam sel kelamin dalam perbandingan yang sama besar (1 : 1).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Ketika sesama tanaman F1 disilangkan, pasangan alel yang berbeda di dalam sel F1 kembali berpisah saat pembelahan meiosis. Setiap induk F1 menghasilkan dua jenis sel kelamin dengan peluang yang sama besar: <strong>50% membawa alel dominan</strong> dan <strong>50% membawa alel resesif</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pemisahan alel secara adil membuka peluang bertemunya dua alel resesif pada generasi berikutnya.</p>
+                `,
+                analogy: 'Sama seperti <strong>melempar sekeping koin</strong>: peluang muncul sisi angka adalah 50%, dan peluang muncul sisi gambar juga 50%.'
+              },
+              {
+                name: 'Hasil F2 & Tabel Punnett 2×2 Interaktif',
+                chromInfo: 'Fenotipe 3 : 1 | Genotipe 1 : 2 : 1',
+                summary: 'Persilangan F1 × F1 menghasilkan rasio fenotipe 3 dominan : 1 resesif dan rasio genotipe 1 : 2 : 1.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Pertemuan acak antara dua macam gamet dari kedua induk F1 menghasilkan empat kombinasi pada generasi cucu (<strong>F2</strong>): <strong>1 homozigot dominan</strong>, <strong>2 heterozigot</strong>, dan <strong>1 homozigot resesif</strong>. Coba klik kotak pada <strong>Tabel Punnett 2×2</strong> di panel kiri untuk memeriksa setiap kombinasinya!</p>
+                  <p><strong>Mengapa ini penting?</strong> Terbukti sifat resesif yang sempat tersembunyi di F1 muncul kembali pada F2 dengan perbandingan <strong>3 : 1</strong>.</p>
+                `,
+                analogy: 'Dari setiap 4 keturunan F2, rata-rata <strong>3 individu menampakkan sifat dominan (75%)</strong> dan <strong>1 individu menampakkan sifat resesif (25%)</strong>.'
+              }
+            ]
+          },
+          {
+            id: '3B',
+            title: '3B. Persilangan Dihibrid (2 Sifat Beda)',
+            misconception: 'Sifat bentuk biji (bulat/kisut) <strong>tidak terikat</strong> pada warna biji (kuning/hijau). Karena terletak pada pasangan kromosom yang berbeda, keduanya memisah secara bebas sehingga muncul kombinasi sifat baru (Bulat-Hijau dan Kisut-Kuning).',
+            legend: [
+              { color: '#D99B26', text: '<strong>Biji Kuning (K_ ):</strong> Warna kuning dominan terhadap warna hijau (kk).' },
+              { color: '#3B7355', text: '<strong>Biji Hijau (kk):</strong> Warna resesif yang muncul jika kedua alelnya k kecil.' },
+              { color: '#2E5E8A', text: '<strong>Bentuk Bulat (B_) vs Kisut (bb):</strong> Lingkaran mulus melambangkan biji bulat dominan.' }
+            ],
+            steps: [
+              {
+                name: 'Induk Murni 2 Sifat Beda (BBKK × bbkk)',
+                chromInfo: '2 Pasang Alel Bebas',
+                summary: 'Persilangan biji kacang ercis Bulat-Kuning murni (BBKK) dengan biji Kisut-Hijau murni (bbkk).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Mendel mengamati pewarisan dua sifat sekaligus: <strong>bentuk biji</strong> (<strong>B</strong> = bulat dominan, <strong>b</strong> = kisut resesif) dan <strong>warna biji</strong> (<strong>K</strong> = kuning dominan, <strong>k</strong> = hijau resesif). Induk <strong>Bulat-Kuning murni (BBKK)</strong> disilangkan dengan induk <strong>Kisut-Hijau murni (bbkk)</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Induk BBKK hanya membentuk gamet <strong>BK</strong>, sedangkan induk bbkk hanya membentuk gamet <strong>bk</strong>.</p>
+                `,
+                analogy: 'Mengamati dua sifat sekaligus seperti memeriksa <strong>bentuk kancing (bulat/kotak)</strong> sekaligus <strong>warna baju (kuning/hijau)</strong> secara bersamaan.'
+              },
+              {
+                name: 'Keturunan Pertama (F1: 100% BbKk)',
+                chromInfo: 'F1: BbKk (Bulat-Kuning)',
+                summary: 'Seluruh keturunan F1 bergenotipe heterozigot ganda (BbKk) dan semuanya berfenotipe Bulat-Kuning.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Ketika sel kelamin <strong>BK</strong> bertemu dengan sel kelamin <strong>bk</strong>, terbentuk keturunan pertama (<strong>F1</strong>) yang seluruhnya bergenotipe <strong>BbKk</strong> (heterozigot ganda). Karena alel B dan K bersifat dominan, <strong>100% biji F1 tampak Bulat-Kuning</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Di dalam setiap biji F1 tersimpan alel tersembunyi untuk sifat kisut (b) dan hijau (k).</p>
+                `,
+                analogy: 'Semua biji F1 tampak sama dari luar (Bulat-Kuning), tetapi membawa kode genetik lengkap dari kedua induknya.'
+              },
+              {
+                name: 'Asortasi Bebas: 4 Macam Gamet F1',
+                chromInfo: 'Gamet: BK, Bk, bK, bk',
+                summary: 'Sesuai Hukum II Mendel, induk F1 (BbKk) membentuk 4 macam sel kelamin dalam jumlah sama banyak.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Sesuai <strong>Hukum II Mendel (Hukum Asortasi Bebas)</strong>, saat pembelahan meiosis pasangan alel bentuk biji (B/b) dan warna biji (K/k) mengelompok secara bebas. Hasilnya, induk F1 (<strong>BbKk</strong>) menghasilkan <strong>4 jenis sel kelamin sama banyak</strong>: <strong>BK, Bk, bK, dan bk</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pengelompokan bebas melahirkan gamet rekombinan baru (<strong>Bk</strong> dan <strong>bK</strong>) yang tidak ada pada induk awal.</p>
+                `,
+                analogy: 'Seperti memasangkan 2 pilihan topi (B atau b) dengan 2 pilihan syal (K atau k): terbentuk <strong>2 × 2 = 4 pasang kombinasi berbeda</strong>.'
+              },
+              {
+                name: 'Tabel Punnett 4×4 Interaktif (Rasio 9 : 3 : 3 : 1)',
+                chromInfo: 'Rasio 9 : 3 : 3 : 1 (16 Sel)',
+                summary: 'Persilangan BbKk × BbKk menghasilkan 16 kombinasi dengan rasio fenotipe 9 : 3 : 3 : 1.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Gunakan tombol filter di panel kiri atau klik langsung biji ercis pada <strong>Tabel Punnett 4×4</strong> di kanvas tengah! Persilangan <em>BbKk × BbKk</em> menghasilkan 16 kombinasi dengan rasio fenotipe: <strong>9 Bulat-Kuning : 3 Bulat-Hijau : 3 Kisut-Kuning : 1 Kisut-Hijau</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Hukum Asortasi Bebas menjelaskan tingginya keanekaragaman kombinasi sifat pada makhluk hidup.</p>
+                `,
+                analogy: 'Dari 16 kotak: <strong>9</strong> membawa kedua sifat dominan, <strong>3</strong> bulat-hijau (kombinasi baru), <strong>3</strong> kisut-kuning (kombinasi baru), dan <strong>1</strong> kedua sifat resesif.'
+              }
+            ]
+          }
+        ]
+      },
+
+      // =====================================================================
+      // MODUL 4: GENETIKA PADA MANUSIA
+      // =====================================================================
+      {
+        id: 'mod4',
+        name: 'Genetika Manusia',
+        submodes: [
+          {
+            id: '4A',
+            title: '4A. Penentuan Jenis Kelamin (XX dan XY)',
+            misconception: 'Secara biologis, sel telur ibu selalu membawa kromosom <strong>X</strong>, sedangkan sel sperma ayah membawa kromosom <strong>X atau Y</strong> dalam jumlah seimbang. Setiap kehamilan selalu memiliki peluang <strong>50% perempuan : 50% laki-laki</strong> tanpa dipengaruhi jenis kelamin anak-anak sebelumnya.',
+            legend: [
+              { color: '#A84A6B', text: '<strong>Kromosom X (Plum):</strong> Kromosom kelamin berukuran panjang (dimiliki perempuan &amp; laki-laki).' },
+              { color: '#2E5E8A', text: '<strong>Kromosom Y (Biru Slate):</strong> Kromosom kelamin berukuran pendek penentu ciri laki-laki.' },
+              { color: '#3B7355', text: '<strong>Formula Kromosom:</strong> 44A + XX (perempuan) dan 44A + XY (laki-laki).' }
+            ],
+            steps: [
+              {
+                name: 'Kromosom Tubuh & Kromosom Kelamin (XX / XY)',
+                chromInfo: '46 Kromosom (23 Pasang)',
+                summary: 'Sel tubuh manusia memiliki 22 pasang kromosom tubuh (autosom) dan 1 pasang kromosom kelamin (XX atau XY).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Setiap sel tubuh manusia normal mengandung <strong>46 kromosom (23 pasang)</strong>. Sebanyak <strong>22 pasang merupakan kromosom tubuh (autosom)</strong> yang mengatur sifat tubuh umum, sedangkan <strong>1 pasang merupakan kromosom kelamin (gonosom)</strong>: pasangan <strong>XX</strong> pada perempuan dan <strong>XY</strong> pada laki-laki.</p>
+                  <p><strong>Mengapa ini penting?</strong> Formula kromosom sel tubuh perempuan ditulis <strong>44A + XX</strong>, sedangkan laki-laki ditulis <strong>44A + XY</strong>.</p>
+                `,
+                analogy: 'Dari 23 pasang buku ensiklopedia genetik manusia, jilid ke-1 sampai ke-22 sama pada semua orang, sedangkan jilid ke-23 menentukan jenis kelamin biologis.'
+              },
+              {
+                name: 'Pembentukan Sel Telur (X) & Sel Sperma (X atau Y)',
+                chromInfo: 'Gamet Haploid (23 Kromosom)',
+                summary: 'Sel telur ibu selalu membawa kromosom X (22A + X), sedangkan sel sperma ayah membawa X atau Y (50% : 50%).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Melalui pembelahan meiosis, jumlah kromosom dibagi dua menjadi 23 buah. Karena ibu memiliki pasangan <strong>XX</strong>, semua sel telur (ovum) yang dihasilkan membawa kromosom <strong>X (22A + X)</strong>. Karena ayah memiliki pasangan <strong>XY</strong>, ayah menghasilkan dua jenis sel sperma sama banyak: <strong>50% membawa X</strong> dan <strong>50% membawa Y</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Sel sperma yang membuahi sel telur menjadi penentu kombinasi kromosom kelamin zigot.</p>
+                `,
+                analogy: 'Ibu selalu memberikan kartu <strong>X</strong>, sedangkan Ayah memiliki dua jenis kartu dalam jumlah seimbang: <strong>X</strong> dan <strong>Y</strong>.'
+              },
+              {
+                name: 'Proses Pembuahan Interaktif (Fertilisasi)',
+                chromInfo: '23 (Ovum) + 23 (Sperma) = 46',
+                summary: 'Gunakan tombol di panel kiri untuk mengamati pertemuan sel telur X dengan sperma X atau sperma Y.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Coba ubah pilihan sperma pada panel kontrol di sebelah kiri! Jika sel telur (<strong>22A + X</strong>) dibuahi oleh sperma pembawa <strong>X</strong>, terbentuk zigot <strong>44A + XX (Perempuan)</strong>. Jika sel telur dibuahi oleh sperma pembawa <strong>Y</strong>, terbentuk zigot <strong>44A + XY (Laki-laki)</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Pertemuan sel telur dan sel sperma mengembalikan jumlah kromosom menjadi utuh <strong>46 kromosom</strong>.</p>
+                `,
+                analogy: 'Kromosom Y membawa gen kunci yang mengarahkan perkembangan ciri biologis laki-laki sejak masa embrio.'
+              },
+              {
+                name: 'Peluang Jenis Kelamin Anak (50% : 50%)',
+                chromInfo: 'Peluang 50% XX : 50% XY',
+                summary: 'Diagram persilangan XX × XY selalu menghasilkan rasio peluang 50% perempuan dan 50% laki-laki.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Dari diagram persilangan antara ibu (<strong>XX</strong>) dan ayah (<strong>XY</strong>), peluang terbentuknya anak perempuan (<strong>XX</strong>) adalah <strong>50%</strong> dan peluang anak laki-laki (<strong>XY</strong>) adalah <strong>50%</strong>.</p>
+                  <p><strong>Mengapa ini penting?</strong> Peluang 50% : 50% berlaku segar pada setiap kehamilan karena proses pembuahan terjadi secara acak.</p>
+                `,
+                analogy: 'Seperti melempar koin setiap kali memulai permainan baru: hasil lemparan sebelumnya tidak mengubah peluang lemparan berikutnya.'
+              }
+            ]
+          },
+          {
+            id: '4B',
+            title: '4B. Gagal Berpisah (Nondisjunction) & Sindrom Down',
+            misconception: 'Peristiwa gagal berpisah kromosom terjadi secara alami akibat kesalahan mekanis saat pembelahan sel meiosis di dalam tubuh, <strong>bukan</strong> disebabkan oleh makanan, mitos, atau kebiasaan tertentu selama kehamilan.',
+            legend: [
+              { color: '#3B7355', text: '<strong>Jalur Hijau Sage:</strong> Pembelahan meiosis normal (setiap gamet mendapat 1 salinan kromosom 21).' },
+              { color: '#C86D3B', text: '<strong>Jalur Terakota:</strong> Gagal berpisah (gamet mendapat 2 salinan kromosom 21 → n + 1 = 24).' },
+              { color: '#2E5E8A', text: '<strong>Trisomi 21 (47 Kromosom):</strong> Zigot memiliki 3 salinan kromosom nomor 21.' }
+            ],
+            steps: [
+              {
+                name: 'Pembelahan Meiosis Normal (n = 23)',
+                chromInfo: 'Setiap Gamet: 23 Kromosom',
+                summary: 'Pada meiosis normal, setiap pasangan kromosom memisah adil sehingga setiap gamet menerima 23 kromosom.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Pada pembelahan meiosis yang berjalan normal, ke-23 pasang kromosom homolog berpisah secara adil ke dua kutub sel. Akibatnya, setiap sel kelamin (ovum atau sperma) menerima tepat <strong>1 salinan</strong> dari setiap nomor kromosom (total <strong>n = 23 kromosom</strong>).</p>
+                  <p><strong>Mengapa ini penting?</strong> Jumlah 23 kromosom pada masing-masing gamet memastikan zigot hasil pembuahan memiliki tepat 46 kromosom.</p>
+                `,
+                analogy: 'Seperti membagi 46 buku bernomor 1 sampai 23 ke dalam dua tas secara adil: setiap tas berisi 1 set lengkap berisi 23 buku.'
+              },
+              {
+                name: 'Peristiwa Gagal Berpisah (Nondisjunction)',
+                chromInfo: 'Gamet (n + 1 = 24) & (n − 1 = 22)',
+                summary: 'Pasangan kromosom gagal memisah saat meiosis sehingga satu gamet membawa 24 kromosom dan lainnya 22 kromosom.',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Kadang-kadang, sepasang kromosom <strong>gagal berpisah</strong> (<em>nondisjunction</em>) saat pembelahan meiosis sehingga kedua anggota pasangan tertarik ke kutub yang sama. Akibatnya, satu sel kelamin kelebihan 1 kromosom (<strong>n + 1 = 24</strong>) dan sel lainnya kekurangan 1 kromosom (<strong>n − 1 = 22</strong>).</p>
+                  <p><strong>Mengapa ini penting?</strong> Peristiwa ini mengubah jumlah kromosom yang dibawa oleh sel kelamin.</p>
+                `,
+                analogy: 'Seperti dua lembar halaman buku yang saling menempel saat dibagi dua: satu tas mendapat <strong>24 halaman</strong>, sedangkan tas satunya hanya <strong>22 halaman</strong>.'
+              },
+              {
+                name: 'Pembuahan Gamet Kelebihan Kromosom',
+                chromInfo: '24 + 23 = 47 Kromosom',
+                summary: 'Pertemuan gamet 24 kromosom dengan gamet normal 23 kromosom membentuk zigot dengan 47 kromosom (Trisomi).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Apabila sel kelamin yang kelebihan 1 kromosom (<strong>24 kromosom</strong>) membuahi atau dibuahi oleh sel kelamin normal (<strong>23 kromosom</strong>), terbentuk zigot dengan total <strong>47 kromosom</strong> (kondisi <strong>Trisomi</strong>, yakni terdapat 3 salinan pada salah satu nomor kromosom).</p>
+                  <p><strong>Mengapa ini penting?</strong> Tambahan satu salinan kromosom memengaruhi keseimbangan pembacaan gen selama pertumbuhan.</p>
+                `,
+                analogy: 'Hitungan sederhananya: <strong>24 kromosom + 23 kromosom = 47 kromosom</strong> (kelebihan 1 kromosom dari jumlah normal 46).'
+              },
+              {
+                name: 'Trisomi 21 (Sindrom Down) vs Normal',
+                chromInfo: '3 Salinan Kromosom No. 21',
+                summary: 'Sindrom Down (Trisomi 21) terjadi karena terdapat 3 salinan kromosom nomor 21 (total 47 kromosom).',
+                concept: `
+                  <p><strong>Apa yang terjadi?</strong> Contoh yang paling dikenal pada manusia adalah <strong>Trisomi 21 (Sindrom Down)</strong>, yaitu kondisi ketika pasangan kromosom nomor 21 memiliki <strong>3 salinan kromosom</strong> (total 47 kromosom), bukan 2 salinan seperti pada umumnya.</p>
+                  <p><strong>Mengapa ini penting?</strong> Memahami dasar ilmiahnya menumbuhkan sikap empati, menghargai keberagaman, dan mendukung teman-teman penyandang Sindrom Down agar dapat belajar serta berkarya bersama.</p>
+                `,
+                analogy: 'Perbedaannya terletak pada pasangan kromosom nomor 21: <strong>2 salinan (total 46)</strong> pada kondisi umum, dan <strong>3 salinan (total 47)</strong> pada Trisomi 21.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI & KONTROL INTERAKTIF
+    // =========================================================================
+    const state = {
+      modIdx: 0,
+      subIdx: 0,
+      stepIdx: 0,
+      isPlaying: true,
+      speed: 1.0,
+      animTime: 0,
+      stepElapsed: 0,
+      lastTs: null,
+      // Kontrol eksplorasi spesifik tiap sub-modul
+      dnaBaseFilter: 'ALL',   // 'ALL', 'AT', 'GC' (Sub-modul 1A)
+      showHBonds: true,       // true / false (Sub-modul 1A)
+      sub1BFocus: 'REP',      // 'REP' (Replikasi) atau 'PACK' (Pengemasan) (Sub-modul 1B)
+      showCellLabels: true,   // true / false (Sub-modul 2A & 2B)
+      monoTrait: 'T',         // 'T' (Tinggi Batang T/t) atau 'U' (Warna Bunga U/u) (Sub-modul 3A)
+      monoCellIdx: 0,         // 0..3 kotak Punnett 2x2 (Sub-modul 3A)
+      dihybridFilter: 'ALL',  // 'ALL', 'BK', 'Bk', 'bK', 'bk' (Sub-modul 3B)
+      dihybridCellIdx: 0,     // 0..15 kotak Punnett 4x4 (Sub-modul 3B)
+      spermChoice: 'X',       // 'X' atau 'Y' (Sub-modul 4A)
+      sub4BMode: 'TRISOMY'    // 'NORMAL' atau 'TRISOMY' (Sub-modul 4B)
+    };
+
+    const BASE_STEP_DURATION = 6.5;
+
+    function curModule() {
+      return MODULES[state.modIdx];
+    }
+
+    function curSubmode() {
+      return curModule().submodes[state.subIdx];
+    }
+
+    function curStep() {
+      const steps = curSubmode().steps;
+      return steps[Math.min(state.stepIdx, steps.length - 1)];
+    }
+
+    function selectModule(idx) {
+      state.modIdx = idx;
+      state.subIdx = 0;
+      state.stepIdx = 0;
+      state.stepElapsed = 0;
+      syncAllUI();
+    }
+
+    function selectSubmode(idx) {
+      state.subIdx = idx;
+      state.stepIdx = 0;
+      state.stepElapsed = 0;
+      syncAllUI();
+    }
+
+    function selectStep(idx) {
+      const len = curSubmode().steps.length;
+      state.stepIdx = Math.max(0, Math.min(len - 1, idx));
+      state.stepElapsed = 0;
+      syncAllUI();
+    }
+
+    function togglePlay() {
+      state.isPlaying = !state.isPlaying;
+      updatePlayBtn();
+    }
+
+    function prevStep() {
+      const len = curSubmode().steps.length;
+      state.stepIdx = (state.stepIdx - 1 + len) % len;
+      state.stepElapsed = 0;
+      syncAllUI();
+    }
+
+    function nextStep() {
+      const len = curSubmode().steps.length;
+      state.stepIdx = (state.stepIdx + 1) % len;
+      state.stepElapsed = 0;
+      syncAllUI();
+    }
+
+    function resetSim() {
+      state.stepIdx = 0;
+      state.stepElapsed = 0;
+      state.animTime = 0;
+      state.isPlaying = true;
+      syncAllUI();
+    }
+
+    function setSpeed(val) {
+      state.speed = parseFloat(val);
+      document.getElementById('speed-label').textContent = state.speed.toFixed(2).replace(/\.00$/, '.0') + 'x';
+    }
+
+    function updatePlayBtn() {
+      const btn = document.getElementById('btn-play');
+      const icon = document.getElementById('play-icon');
+      const txt = document.getElementById('play-text');
+      if (state.isPlaying) {
+        btn.className = 'ctrl-btn primary paused';
+        icon.textContent = '❚❚';
+        txt.textContent = 'Jeda';
+      } else {
+        btn.className = 'ctrl-btn primary';
+        icon.textContent = '▶';
+        txt.textContent = 'Putar';
+      }
+    }
+
+    // =========================================================================
+    // SINKRONISASI SELURUH PANEL (ATAS, KIRI, TENGAH, KANAN)
+    // =========================================================================
+    function syncAllUI() {
+      const mod = curModule();
+      const sub = curSubmode();
+      const step = curStep();
+
+      // 1. Tab Modul Atas
+      for (let i = 0; i < 4; i++) {
+        const b = document.getElementById(`mod-btn-${i}`);
+        b.className = i === state.modIdx ? 'mod-tab active' : 'mod-tab';
+      }
+
+      // 2. Submenu Modul Aktif
+      const subWrap = document.getElementById('submenu-container');
+      subWrap.innerHTML = '';
+      mod.submodes.forEach((sm, idx) => {
+        const btn = document.createElement('button');
+        btn.className = idx === state.subIdx ? 'sub-btn active' : 'sub-btn';
+        btn.textContent = sm.title;
+        btn.onclick = () => selectSubmode(idx);
+        subWrap.appendChild(btn);
+      });
+
+      // 3. Indikator Tahap di Header Atas
+      document.getElementById('header-step-badge').textContent = `Tahap ${state.stepIdx + 1} / ${sub.steps.length}`;
+      document.getElementById('header-step-name').textContent = step.name;
+
+      // 4. Tombol Pilih Tahap Langsung di Panel Kiri
+      const stepWrap = document.getElementById('step-buttons-wrap');
+      stepWrap.innerHTML = '';
+      sub.steps.forEach((_, idx) => {
+        const sb = document.createElement('button');
+        sb.className = idx === state.stepIdx ? 'step-num-btn active' : 'step-num-btn';
+        sb.textContent = `Tahap ${idx + 1}`;
+        sb.onclick = () => selectStep(idx);
+        stepWrap.appendChild(sb);
+      });
+
+      // 5. Kontrol Eksplorasi Dinamis di Panel Kiri
+      renderLeftExploreControls();
+
+      // 6. Keterangan Ringkas di Panel Kiri
+      document.getElementById('sum-stage').textContent = `Tahap ${state.stepIdx + 1} dari ${sub.steps.length}`;
+      document.getElementById('sum-chrom').textContent = step.chromInfo;
+      document.getElementById('sum-action').textContent = step.summary;
+
+      // 7. Penjelasan Konsep & Tampilan di Panel Kanan
+      document.getElementById('right-concept-body').innerHTML = step.concept;
+
+      const legBody = document.getElementById('right-legend-body');
+      legBody.innerHTML = sub.legend.map(item => `
+        <div class="legend-item">
+          <span class="swatch-dot" style="background-color: ${item.color};"></span>
+          <span>${item.text}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('right-analogy-body').innerHTML = `<p>${step.analogy}</p>`;
+      document.getElementById('right-misconception-body').innerHTML = `<p>${sub.misconception}</p>`;
+
+      updatePlayBtn();
+      renderSvgCanvas();
+    }
+
+    function renderLeftExploreControls() {
+      const box = document.getElementById('explore-controls-container');
+      const titleEl = document.getElementById('explore-box-title');
+      const subId = curSubmode().id;
+      box.innerHTML = '';
+
+      if (subId === '1A') {
+        titleEl.textContent = 'Eksplorasi Basa Nitrogen';
+        const opts = [
+          { id: 'ALL', label: 'Sorot Semua Basa (A–T & G–C)' },
+          { id: 'AT', label: 'Sorot Pasangan A–T (2 Ikatan)' },
+          { id: 'GC', label: 'Sorot Pasangan G–C (3 Ikatan)' }
+        ];
+        opts.forEach(o => {
+          const b = document.createElement('button');
+          b.className = state.dnaBaseFilter === o.id ? 'explore-opt active' : 'explore-opt';
+          b.textContent = o.label;
+          b.onclick = () => { state.dnaBaseFilter = o.id; syncAllUI(); };
+          box.appendChild(b);
+        });
+
+        const lbl = document.createElement('label');
+        lbl.className = 'toggle-check-label';
+        lbl.innerHTML = `<input type="checkbox" ${state.showHBonds ? 'checked' : ''} /> <span>Tampilkan Ikatan Hidrogen</span>`;
+        lbl.querySelector('input').onchange = (e) => { state.showHBonds = e.target.checked; renderSvgCanvas(); };
+        box.appendChild(lbl);
+
+      } else if (subId === '1B') {
+        titleEl.textContent = 'Fokus Tampilan Proses';
+        const opts = [
+          { id: 'REP', label: 'Fokus Replikasi DNA (Tahap 1–2)', step: 0 },
+          { id: 'PACK', label: 'Fokus Pengemasan Kromosom (Tahap 3–4)', step: 2 }
+        ];
+        opts.forEach(o => {
+          const b = document.createElement('button');
+          const active = (o.id === 'REP' && state.stepIdx <= 1) || (o.id === 'PACK' && state.stepIdx >= 2);
+          b.className = active ? 'explore-opt active' : 'explore-opt';
+          b.textContent = o.label;
+          b.onclick = () => { state.sub1BFocus = o.id; selectStep(o.step); };
+          box.appendChild(b);
+        });
+
+      } else if (subId === '2A' || subId === '2B') {
+        titleEl.textContent = 'Tampilan Struktur Sel';
+        const lbl = document.createElement('label');
+        lbl.className = 'toggle-check-label';
+        lbl.innerHTML = `<input type="checkbox" ${state.showCellLabels ? 'checked' : ''} /> <span>Tampilkan Label Bagian Sel</span>`;
+        lbl.querySelector('input').onchange = (e) => { state.showCellLabels = e.target.checked; renderSvgCanvas(); };
+        box.appendChild(lbl);
+
+        const hint = document.createElement('p');
+        hint.style.fontSize = '11.5px';
+        hint.style.color = 'var(--text-secondary)';
+        hint.textContent = 'Gunakan slider kecepatan di atas untuk memperlambat gerakan kromosom.';
+        box.appendChild(hint);
+
+      } else if (subId === '3A') {
+        titleEl.textContent = 'Sifat Kacang Ercis & Punnett 2×2';
+        const traits = [
+          { id: 'T', label: 'Tinggi Batang (T = Tinggi, t = Pendek)' },
+          { id: 'U', label: 'Warna Bunga (U = Ungu, u = Putih)' }
+        ];
+        traits.forEach(tr => {
+          const b = document.createElement('button');
+          b.className = state.monoTrait === tr.id ? 'explore-opt active' : 'explore-opt';
+          b.textContent = tr.label;
+          b.onclick = () => { state.monoTrait = tr.id; syncAllUI(); };
+          box.appendChild(b);
+        });
+
+        const dom = state.monoTrait;
+        const rec = dom.toLowerCase();
+        const cells = [
+          `${dom}${dom}`,
+          `${dom}${rec}`,
+          `${dom}${rec}`,
+          `${rec}${rec}`
+        ];
+
+        const gridWrap = document.createElement('div');
+        gridWrap.style.marginTop = '4px';
+        gridWrap.innerHTML = `
+          <div style="font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px;">Klik Kotak Punnett F2 (${dom}${rec} × ${dom}${rec}):</div>
+          <div class="punnett-2x2">
+            <div class="p2-head">♀\\♂</div>
+            <div class="p2-head">${dom}</div>
+            <div class="p2-head">${rec}</div>
+            <div class="p2-head">${dom}</div>
+            <button class="p2-cell ${state.monoCellIdx === 0 ? 'active' : ''}" onclick="setMonoCell(0)">${cells[0]}</button>
+            <button class="p2-cell ${state.monoCellIdx === 1 ? 'active' : ''}" onclick="setMonoCell(1)">${cells[1]}</button>
+            <div class="p2-head">${rec}</div>
+            <button class="p2-cell ${state.monoCellIdx === 2 ? 'active' : ''}" onclick="setMonoCell(2)">${cells[2]}</button>
+            <button class="p2-cell ${state.monoCellIdx === 3 ? 'active' : ''}" onclick="setMonoCell(3)">${cells[3]}</button>
+          </div>
+        `;
+        box.appendChild(gridWrap);
+
+      } else if (subId === '3B') {
+        titleEl.textContent = 'Filter Rasio Fenotipe (9:3:3:1)';
+        const filters = [
+          { id: 'ALL', label: 'Semua 16 Kombinasi F2' },
+          { id: 'BK', label: '9 / 16 : Bulat-Kuning (B_K_)' },
+          { id: 'Bk', label: '3 / 16 : Bulat-Hijau (B_kk)' },
+          { id: 'bK', label: '3 / 16 : Kisut-Kuning (bbK_)' },
+          { id: 'bk', label: '1 / 16 : Kisut-Hijau (bbkk)' }
+        ];
+        filters.forEach(f => {
+          const b = document.createElement('button');
+          b.className = state.dihybridFilter === f.id ? 'explore-opt active' : 'explore-opt';
+          b.textContent = f.label;
+          b.onclick = () => {
+            state.dihybridFilter = f.id;
+            if (state.stepIdx !== 3) state.stepIdx = 3;
+            syncAllUI();
+          };
+          box.appendChild(b);
+        });
+
+      } else if (subId === '4A') {
+        titleEl.textContent = 'Simulasi Pembuahan (Fertilisasi)';
+        const opts = [
+          { id: 'X', label: 'Sperma X + Ovum X → Perempuan (XX)' },
+          { id: 'Y', label: 'Sperma Y + Ovum X → Laki-laki (XY)' }
+        ];
+        opts.forEach(o => {
+          const b = document.createElement('button');
+          b.className = state.spermChoice === o.id ? 'explore-opt active' : 'explore-opt';
+          b.textContent = o.label;
+          b.onclick = () => {
+            state.spermChoice = o.id;
+            if (state.stepIdx < 2) state.stepIdx = 2;
+            syncAllUI();
+          };
+          box.appendChild(b);
+        });
+
+      } else if (subId === '4B') {
+        titleEl.textContent = 'Perbandingan Pembelahan';
+        const opts = [
+          { id: 'NORMAL', label: 'Pembelahan Normal (n = 23 → 46)', step: 0 },
+          { id: 'TRISOMY', label: 'Gagal Berpisah → Trisomi 21 (47)', step: 1 }
+        ];
+        opts.forEach(o => {
+          const b = document.createElement('button');
+          b.className = state.sub4BMode === o.id ? 'explore-opt active' : 'explore-opt';
+          b.textContent = o.label;
+          b.onclick = () => {
+            state.sub4BMode = o.id;
+            selectStep(o.step);
+          };
+          box.appendChild(b);
+        });
+      }
+    }
+
+    function setMonoCell(idx) {
+      state.monoCellIdx = idx;
+      if (state.stepIdx !== 3) state.stepIdx = 3;
+      syncAllUI();
+    }
+
+    function setDihybridCell(idx) {
+      state.dihybridCellIdx = idx;
+      renderSvgCanvas();
+    }
+
+    // =========================================================================
+    // MESIN RENDERING VEKTOR SVG TAJAM (viewBox="0 0 820 560")
+    // =========================================================================
+    function renderSvgCanvas() {
+      const bg = document.getElementById('svg-bg');
+      const main = document.getElementById('svg-main');
+      const labels = document.getElementById('svg-labels');
+
+      bg.innerHTML = '';
+      main.innerHTML = '';
+      labels.innerHTML = '';
+
+      // Latar titik mikro halus agar kanvas terasa presisi seperti kertas milimeter sains
+      for (let gx = 40; gx <= 780; gx += 40) {
+        for (let gy = 40; gy <= 520; gy += 40) {
+          bg.appendChild(svgEl('circle', {
+            cx: gx,
+            cy: gy,
+            r: '0.9',
+            fill: '#D5CEC0',
+            opacity: '0.7'
+          }));
+        }
+      }
+
+      const subId = curSubmode().id;
+      const step = state.stepIdx;
+      const t = state.animTime;
+
+      if (subId === '1A') draw1A_StructureDNA(main, labels, step, t);
+      else if (subId === '1B') draw1B_RepAndPack(main, labels, step, t);
+      else if (subId === '2A') draw2A_Mitosis(main, labels, step, t);
+      else if (subId === '2B') draw2B_Meiosis(main, labels, step, t);
+      else if (subId === '3A') draw3A_Monohybrid(main, labels, step, t);
+      else if (subId === '3B') draw3B_Dihybrid(main, labels, step, t);
+      else if (subId === '4A') draw4A_HumanSex(main, labels, step, t);
+      else if (subId === '4B') draw4B_Nondisjunction(main, labels, step, t);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1A: STRUKTUR DNA (HELIKS GANDA, BASA NITROGEN, ANTIPARALEL, NUKLEOTIDA)
+    // -------------------------------------------------------------------------
+    function draw1A_StructureDNA(main, labels, step, t) {
+      const filter = state.dnaBaseFilter;
+      const showH = state.showHBonds;
+
+      if (step === 0) {
+        // Tangga Berpilin Heliks Ganda
+        const cx = 330;
+        const amp = 78;
+        const topY = 75;
+        const botY = 485;
+
+        for (let i = 0; i <= 14; i++) {
+          const frac = i / 14;
+          const y = topY + frac * (botY - topY);
+          const ang = frac * Math.PI * 2.5 + t * 1.1;
+          const x1 = cx + Math.sin(ang) * amp;
+          const x2 = cx + Math.sin(ang + Math.PI) * amp;
+          const mid = (x1 + x2) / 2;
+          const isAT = i % 2 === 0;
+          const dim = (filter === 'AT' && !isAT) || (filter === 'GC' && isAT);
+
+          main.appendChild(svgEl('line', {
+            x1, y1: y, x2: mid, y2: y,
+            stroke: isAT ? '#2E5E8A' : '#3B7355',
+            'stroke-width': '5.5',
+            'stroke-linecap': 'round',
+            opacity: dim ? '0.22' : '1'
+          }));
+          main.appendChild(svgEl('line', {
+            x1: mid, y1: y, x2: x2, y2: y,
+            stroke: isAT ? '#A84A6B' : '#D99B26',
+            'stroke-width': '5.5',
+            'stroke-linecap': 'round',
+            opacity: dim ? '0.22' : '1'
+          }));
+        }
+
+        let d1 = '', d2 = '';
+        for (let y = topY; y <= botY; y += 4) {
+          const frac = (y - topY) / (botY - topY);
+          const ang = frac * Math.PI * 2.5 + t * 1.1;
+          const x1 = cx + Math.sin(ang) * amp;
+          const x2 = cx + Math.sin(ang + Math.PI) * amp;
+          d1 += (y === topY ? `M ${x1} ${y}` : ` L ${x1} ${y}`);
+          d2 += (y === topY ? `M ${x2} ${y}` : ` L ${x2} ${y}`);
+        }
+        main.appendChild(svgEl('path', { d: d1, fill: 'none', stroke: '#C86D3B', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+        main.appendChild(svgEl('path', { d: d2, fill: 'none', stroke: '#9E5026', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+
+        drawPrecisionLabel(labels, {
+          text: 'Pita Gula Deoksiribosa & Fosfat',
+          x: 125, y: 175, tx: cx - 74, ty: 175,
+          dotColor: '#C86D3B'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Pasangan Basa Nitrogen (Anak Tangga)',
+          x: 615, y: 245, tx: cx + 22, ty: 245,
+          dotColor: '#2E5E8A'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Struktur Heliks Ganda (Tangga Berpilin)',
+          x: 615, y: 375, tx: cx + 75, ty: 375,
+          dotColor: '#3B7355'
+        });
+
+      } else if (step === 1 || step === 2) {
+        // Pasangan Basa Tetap (A-T & G-C) & Pita Antiparalel (5'->3' vs 3'->5')
+        const lx = 245;
+        const rx = 455;
+        const rows = [
+          { l: 'A', r: 'T', type: 'AT', bonds: 2, y: 130 },
+          { l: 'G', r: 'C', type: 'GC', bonds: 3, y: 225 },
+          { l: 'T', r: 'A', type: 'AT', bonds: 2, y: 320 },
+          { l: 'C', r: 'G', type: 'GC', bonds: 3, y: 415 }
+        ];
+
+        main.appendChild(svgEl('line', { x1: lx, y1: 75, x2: lx, y2: 475, stroke: '#C86D3B', 'stroke-width': '9', 'stroke-linecap': 'round' }));
+        main.appendChild(svgEl('line', { x1: rx, y1: 75, x2: rx, y2: 475, stroke: '#9E5026', 'stroke-width': '9', 'stroke-linecap': 'round' }));
+
+        if (step === 2) {
+          main.appendChild(svgEl('line', { x1: lx - 32, y1: 95, x2: lx - 32, y2: 455, stroke: '#2E5E8A', 'stroke-width': '2.6', 'marker-end': 'url(#arr-blue)' }));
+          main.appendChild(svgEl('line', { x1: rx + 32, y1: 455, x2: rx + 32, y2: 95, stroke: '#3B7355', 'stroke-width': '2.6', 'marker-end': 'url(#arr-sage)' }));
+          drawMiniPill(main, { text: "5'", x: lx - 32, y: 68, bgColor: '#2E5E8A' });
+          drawMiniPill(main, { text: "3'", x: lx - 32, y: 485, bgColor: '#2E5E8A' });
+          drawMiniPill(main, { text: "3'", x: rx + 32, y: 68, bgColor: '#3B7355' });
+          drawMiniPill(main, { text: "5'", x: rx + 32, y: 485, bgColor: '#3B7355' });
+        }
+
+        rows.forEach(r => {
+          const isAT = r.type === 'AT';
+          const dim = (filter === 'AT' && !isAT) || (filter === 'GC' && isAT);
+          const g = svgEl('g', { opacity: dim ? '0.24' : '1' });
+
+          const colL = isAT ? '#2E5E8A' : '#3B7355';
+          const colR = isAT ? '#A84A6B' : '#C88A1E';
+
+          g.appendChild(svgEl('rect', { x: lx + 8, y: r.y - 17, width: 76, height: 34, rx: 6, fill: colL }));
+          const tL = svgEl('text', { x: lx + 46, y: r.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '14', 'font-weight': '700', fill: '#FFFDF9' });
+          tL.textContent = r.l;
+          g.appendChild(tL);
+
+          g.appendChild(svgEl('rect', { x: rx - 84, y: r.y - 17, width: 76, height: 34, rx: 6, fill: colR }));
+          const tR = svgEl('text', { x: rx - 46, y: r.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '14', 'font-weight': '700', fill: '#FFFDF9' });
+          tR.textContent = r.r;
+          g.appendChild(tR);
+
+          if (showH) {
+            const offsets = isAT ? [-5, 5] : [-8, 0, 8];
+            offsets.forEach(dy => {
+              g.appendChild(svgEl('line', {
+                x1: lx + 88, y1: r.y + dy, x2: rx - 88, y2: r.y + dy,
+                stroke: '#584E40', 'stroke-width': '2.2', 'stroke-dasharray': '4,3'
+              }));
+            });
+          }
+
+          main.appendChild(g);
+        });
+
+        if (step === 1) {
+          drawPrecisionLabel(labels, {
+            text: 'Adenin (A) + Timin (T) : 2 Ikatan Hidrogen',
+            x: 645, y: 130, tx: 350, ty: 130,
+            dotColor: '#2E5E8A'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Guanin (G) + Sitosin (C) : 3 Ikatan Hidrogen',
+            x: 645, y: 225, tx: 350, ty: 225,
+            dotColor: '#3B7355'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Tulang Punggung Gula-Fosfat',
+            x: 112, y: 270, tx: lx - 4, ty: 270,
+            dotColor: '#C86D3B'
+          });
+        } else {
+          drawPrecisionLabel(labels, {
+            text: "Pita Kiri Arah 5' → 3' (Turun)",
+            x: 112, y: 265, tx: lx - 32, ty: 265,
+            dotColor: '#2E5E8A'
+          });
+          drawPrecisionLabel(labels, {
+            text: "Pita Kanan Arah 3' → 5' (Naik)",
+            x: 675, y: 265, tx: rx + 32, ty: 265,
+            dotColor: '#3B7355'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Susunan Antiparalel Mengunci Anak Tangga DNA',
+            x: 410, y: 525,
+            bgColor: '#EEF4EF', borderColor: '#3B7355'
+          });
+        }
+
+      } else {
+        // Tahap 4: Unit Nukleotida Penyusun DNA (1 Fosfat + 1 Gula Deoksiribosa + 1 Basa Nitrogen)
+        main.appendChild(svgEl('rect', {
+          x: 170, y: 125, width: 480, height: 295, rx: 14,
+          fill: '#F5F0E6', stroke: '#8C7E6A', 'stroke-width': '2', 'stroke-dasharray': '7,5'
+        }));
+
+        // 1. Gugus Fosfat (Lingkaran Terakota)
+        main.appendChild(svgEl('circle', { cx: 255, cy: 230, r: '34', fill: '#C86D3B', stroke: '#8A441E', 'stroke-width': '2.4' }));
+        const tP = svgEl('text', { x: 255, y: 230, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '14', 'font-weight': '700', fill: '#FFFDF9' });
+        tP.textContent = 'Fosfat';
+        main.appendChild(tP);
+
+        // Garis hubung Fosfat ke Gula
+        main.appendChild(svgEl('line', { x1: 289, y1: 245, x2: 345, y2: 275, stroke: '#584E40', 'stroke-width': '4' }));
+
+        // 2. Gula Deoksiribosa (Segi Lima / Pentagon Emas Hangat)
+        const gx = 395, gy = 290;
+        const pent = `${gx},${gy - 44} ${gx + 44},${gy - 12} ${gx + 28},${gy + 40} ${gx - 28},${gy + 40} ${gx - 44},${gy - 12}`;
+        main.appendChild(svgEl('polygon', { points: pent, fill: '#E8B84B', stroke: '#9A6E14', 'stroke-width': '2.4' }));
+        const tG = svgEl('text', { x: gx, y: gy + 4, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '12', 'font-weight': '700', fill: '#231F1A' });
+        tG.textContent = 'Gula';
+        main.appendChild(tG);
+
+        // Garis hubung Gula ke Basa Nitrogen
+        main.appendChild(svgEl('line', { x1: gx + 44, y1: gy - 12, x2: 500, y2: 278, stroke: '#584E40', 'stroke-width': '4' }));
+
+        // 3. Basa Nitrogen (Persegi Panjang Biru Slate)
+        main.appendChild(svgEl('rect', { x: 500, y: 248, width: 112, height: 58, rx: 8, fill: '#2E5E8A', stroke: '#1E3F5E', 'stroke-width': '2.4' }));
+        const tB = svgEl('text', { x: 556, y: 277, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '13', 'font-weight': '700', fill: '#FFFDF9' });
+        tB.textContent = 'Basa (A/T/G/C)';
+        main.appendChild(tB);
+
+        drawPrecisionLabel(labels, {
+          text: '1 Unit Nukleotida = Fosfat + Gula + Basa',
+          x: 410, y: 92,
+          bgColor: '#EEF4EF', borderColor: '#3B7355'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Gugus Fosfat',
+          x: 215, y: 158, tx: 245, ty: 197,
+          dotColor: '#C86D3B'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Gula Deoksiribosa (Segi Lima)',
+          x: 395, y: 382, tx: 395, ty: 332,
+          dotColor: '#9A6E14'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Basa Nitrogen',
+          x: 575, y: 195, tx: 556, ty: 248,
+          dotColor: '#2E5E8A'
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 1B: REPLIKASI DNA (HELIKASE & POLIMERASE) + PENGEMASAN KROMOSOM
+    // -------------------------------------------------------------------------
+    function draw1B_RepAndPack(main, labels, step, t) {
+      if (step === 0 || step === 1) {
+        // Replikasi DNA Semikonservatif
+        const forkY = 215 + Math.sin(t * 2.2) * 5;
+
+        // Pita DNA induk bagian atas yang belum terbuka
+        main.appendChild(svgEl('line', { x1: 375, y1: 65, x2: 375, y2: forkY, stroke: '#2E5E8A', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+        main.appendChild(svgEl('line', { x1: 445, y1: 65, x2: 445, y2: forkY, stroke: '#2E5E8A', 'stroke-width': '7', 'stroke-linecap': 'round' }));
+        for (let y = 85; y < forkY - 10; y += 26) {
+          main.appendChild(svgEl('line', { x1: 380, y1: y, x2: 440, y2: y, stroke: '#8C7E6A', 'stroke-width': '3' }));
+        }
+
+        // Cabang kiri & kanan pita lama (Biru Slate)
+        main.appendChild(svgEl('path', {
+          d: `M 375 ${forkY} Q 290 295 225 480`,
+          fill: 'none', stroke: '#2E5E8A', 'stroke-width': '7', 'stroke-linecap': 'round'
+        }));
+        main.appendChild(svgEl('path', {
+          d: `M 445 ${forkY} Q 530 295 595 480`,
+          fill: 'none', stroke: '#2E5E8A', 'stroke-width': '7', 'stroke-linecap': 'round'
+        }));
+
+        // Enzim Helikase (Segitiga membulat terakota di titik garpu replikasi)
+        main.appendChild(svgEl('circle', { cx: 410, cy: forkY + 6, r: '24', fill: '#C86D3B', stroke: '#8A441E', 'stroke-width': '2.4' }));
+        const tHel = svgEl('text', { x: 410, y: forkY + 6, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '11', 'font-weight': '700', fill: '#FFFDF9' });
+        tHel.textContent = 'Helikase';
+        main.appendChild(tHel);
+
+        if (step === 0) {
+          drawPrecisionLabel(labels, {
+            text: 'Enzim Helikase Membuka Ritsleting DNA',
+            x: 635, y: 175, tx: 432, ty: forkY + 2,
+            dotColor: '#C86D3B'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Dua Pita Cetakan Terpisah',
+            x: 165, y: 365, tx: 265, ty: 365,
+            dotColor: '#2E5E8A'
+          });
+        } else {
+          // Tahap 2: DNA Polimerase menyusun pita baru (Hijau Sage #3B7355)
+          main.appendChild(svgEl('path', {
+            d: `M 382 ${forkY + 42} Q 325 320 285 480`,
+            fill: 'none', stroke: '#3B7355', 'stroke-width': '7', 'stroke-linecap': 'round'
+          }));
+          main.appendChild(svgEl('path', {
+            d: `M 438 ${forkY + 42} Q 495 320 535 480`,
+            fill: 'none', stroke: '#3B7355', 'stroke-width': '7', 'stroke-linecap': 'round'
+          }));
+
+          [310, 355, 400, 445].forEach(ry => {
+            main.appendChild(svgEl('line', { x1: 255, y1: ry, x2: 318, y2: ry, stroke: '#5A9E78', 'stroke-width': '3' }));
+            main.appendChild(svgEl('line', { x1: 502, y1: ry, x2: 565, y2: ry, stroke: '#5A9E78', 'stroke-width': '3' }));
+          });
+
+          // Enzim DNA Polimerase
+          main.appendChild(svgEl('rect', { x: 288, y: 278, width: 88, height: 28, rx: 8, fill: '#3B7355', stroke: '#224733', 'stroke-width': '2' }));
+          const p1 = svgEl('text', { x: 332, y: 292, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '10.5', 'font-weight': '700', fill: '#FFFDF9' });
+          p1.textContent = 'DNA Polimerase';
+          main.appendChild(p1);
+
+          main.appendChild(svgEl('rect', { x: 444, y: 278, width: 88, height: 28, rx: 8, fill: '#3B7355', stroke: '#224733', 'stroke-width': '2' }));
+          const p2 = svgEl('text', { x: 488, y: 292, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '10.5', 'font-weight': '700', fill: '#FFFDF9' });
+          p2.textContent = 'DNA Polimerase';
+          main.appendChild(p2);
+
+          drawPrecisionLabel(labels, {
+            text: 'Pita Lama (Cetakan)',
+            x: 128, y: 400, tx: 252, ty: 400,
+            dotColor: '#2E5E8A'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Pita Baru Terbentuk',
+            x: 685, y: 400, tx: 515, ty: 400,
+            dotColor: '#3B7355'
+          });
+          drawPrecisionLabel(labels, {
+            text: 'Hasil: 2 DNA Kembar (1 Lama + 1 Baru)',
+            x: 410, y: 522,
+            bgColor: '#EEF4EF', borderColor: '#3B7355'
+          });
+        }
+      } else if (step === 2) {
+        // Tahap 3: DNA melilit Protein Histon -> Nukleosom -> Serat Kromatin
+        const beads = [185, 335, 485, 635];
+        main.appendChild(svgEl('path', {
+          d: 'M 95 250 Q 140 232 185 250 T 335 250 T 485 250 T 635 250 T 725 250',
+          fill: 'none', stroke: '#2E5E8A', 'stroke-width': '5'
+        }));
+        beads.forEach(bx => {
+          main.appendChild(svgEl('circle', { cx: bx, cy: 250, r: '36', fill: '#F3D7C4', stroke: '#C86D3B', 'stroke-width': '2.4' }));
+          main.appendChild(svgEl('ellipse', { cx: bx, cy: 241, rx: '40', ry: '11', fill: 'none', stroke: '#2E5E8A', 'stroke-width': '5' }));
+          main.appendChild(svgEl('ellipse', { cx: bx, cy: 259, rx: '40', ry: '11', fill: 'none', stroke: '#2E5E8A', 'stroke-width': '5' }));
+        });
+
+        drawPrecisionLabel(labels, {
+          text: 'Protein Histon (Kumparan Penggulung)',
+          x: 245, y: 145, tx: 335, ty: 214,
+          dotColor: '#C86D3B'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Nukleosom (DNA Melilit Histon)',
+          x: 565, y: 365, tx: 485, ty: 270,
+          dotColor: '#2E5E8A'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Rangkaian Nukleosom Membentuk Serat Kromatin',
+          x: 410, y: 465,
+          bgColor: '#EEF4EF', borderColor: '#3B7355'
+        });
+      } else {
+        // Tahap 4: Memadat Menjadi Kromosom X
+        const cy = 275;
+        main.appendChild(svgEl('path', {
+          d: 'M 335 125 C 335 95, 392 95, 392 125 L 392 252 Q 405 275 392 298 L 392 425 C 392 455, 335 455, 335 425 Z',
+          fill: '#2E5E8A', stroke: '#1B3854', 'stroke-width': '2.5'
+        }));
+        main.appendChild(svgEl('path', {
+          d: 'M 428 125 C 428 95, 485 95, 485 125 L 485 252 Q 472 275 485 298 L 485 425 C 485 455, 428 455, 428 425 Z',
+          fill: '#2E5E8A', stroke: '#1B3854', 'stroke-width': '2.5'
+        }));
+        main.appendChild(svgEl('circle', {
+          cx: 410, cy, r: '18', fill: '#E8B84B', stroke: '#8C620F', 'stroke-width': '2.4'
+        }));
+
+        drawPrecisionLabel(labels, {
+          text: 'Kromatid Saudara (Salinan Kembar)',
+          x: 165, y: 170, tx: 335, ty: 170,
+          dotColor: '#2E5E8A'
+        });
+        drawPrecisionLabel(labels, {
+          text: 'Sentromer (Pengikat Tengah)',
+          x: 655, y: 275, tx: 428, ty: 275,
+          dotColor: '#9A6E14'
+        });
+        drawPrecisionLabel(labels, {
+          text: '1 Kromosom Ganda Berbentuk X',
+          x: 655, y: 385, tx: 485, ty: 385,
+          dotColor: '#2E5E8A'
+        });
+      }
+    }
+
+    // Helper menggambar kromosom Ayah (Biru Slate #2E5E8A) & Ibu (Plum #A84A6B)
+    function drawChrom(parent, { x, y, len = 54, color = '#2E5E8A', duplicated = true, angle = 0, tipColor = null }) {
+      const g = svgEl('g', { transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle})` });
+      const h = len / 2;
+      if (duplicated) {
+        g.appendChild(svgEl('path', { d: `M -8 ${-h} L -3 0 L -8 ${h}`, fill: 'none', stroke: color, 'stroke-width': '7.5', 'stroke-linecap': 'round' }));
+        g.appendChild(svgEl('path', { d: `M 8 ${-h} L 3 0 L 8 ${h}`, fill: 'none', stroke: color, 'stroke-width': '7.5', 'stroke-linecap': 'round' }));
+        if (tipColor) {
+          g.appendChild(svgEl('line', { x1: '5.5', y1: (h * 0.42).toFixed(1), x2: '8', y2: h.toFixed(1), stroke: tipColor, 'stroke-width': '7.6', 'stroke-linecap': 'round' }));
+        }
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: '4.5', fill: '#E8B84B', stroke: '#8C620F', 'stroke-width': '1.4' }));
+      } else {
+        g.appendChild(svgEl('line', { x1: 0, y1: -h, x2: 0, y2: h, stroke: color, 'stroke-width': '7.5', 'stroke-linecap': 'round' }));
+        if (tipColor) {
+          g.appendChild(svgEl('line', { x1: 0, y1: (h * 0.42).toFixed(1), x2: 0, y2: h.toFixed(1), stroke: tipColor, 'stroke-width': '7.6', 'stroke-linecap': 'round' }));
+        }
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: '4.2', fill: '#E8B84B', stroke: '#8C620F', 'stroke-width': '1.4' }));
+      }
+      parent.appendChild(g);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2A: MITOSIS (PERBANYAKAN SEL TUBUH, 2n = 4)
+    // -------------------------------------------------------------------------
+    function draw2A_Mitosis(main, labels, step, t) {
+      const cx = 410;
+      const cy = 280;
+      const showLbl = state.showCellLabels;
+      const pulse = Math.sin(t * 2.6) * 4;
+
+      if (step < 4) {
+        main.appendChild(svgEl('ellipse', {
+          cx, cy, rx: step === 3 ? 275 : 235, ry: 205,
+          fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '3'
+        }));
+
+        const pL = 205;
+        const pR = 615;
+        if (step >= 1) {
+          [pL, pR].forEach(px => {
+            main.appendChild(svgEl('circle', { cx: px, cy, r: '10', fill: '#C86D3B', stroke: '#8A441E', 'stroke-width': '2' }));
+          });
+        }
+
+        if (step === 0) {
+          // Interfase
+          main.appendChild(svgEl('circle', { cx, cy, r: '122', fill: '#F7F3EA', stroke: '#2E5E8A', 'stroke-width': '2.6' }));
+          main.appendChild(svgEl('path', { d: 'M 345 245 Q 410 195 475 250 T 355 315', fill: 'none', stroke: '#2E5E8A', 'stroke-width': '3' }));
+          main.appendChild(svgEl('path', { d: 'M 355 330 Q 420 275 475 305 T 365 230', fill: 'none', stroke: '#A84A6B', 'stroke-width': '3' }));
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, { text: 'Membran Inti Sel Utuh', x: 145, y: 195, tx: 300, ty: 230, dotColor: '#2E5E8A' });
+            drawPrecisionLabel(labels, { text: 'Benang Kromatin Digandakan', x: 675, y: 295, tx: 465, ty: 295, dotColor: '#A84A6B' });
+          }
+        } else if (step === 1) {
+          // Profase
+          main.appendChild(svgEl('circle', { cx, cy, r: '132', fill: 'none', stroke: '#8C7E6A', 'stroke-width': '2.2', 'stroke-dasharray': '8,6' }));
+          drawChrom(main, { x: 372, y: 225, len: 62, color: '#2E5E8A', duplicated: true, angle: -14 });
+          drawChrom(main, { x: 448, y: 232, len: 62, color: '#A84A6B', duplicated: true, angle: 16 });
+          drawChrom(main, { x: 378, y: 332, len: 42, color: '#2E5E8A', duplicated: true, angle: 12 });
+          drawChrom(main, { x: 445, y: 328, len: 42, color: '#A84A6B', duplicated: true, angle: -15 });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, { text: '4 Kromosom Ganda Memadat', x: 145, y: 205, tx: 364, ty: 220, dotColor: '#2E5E8A' });
+            drawPrecisionLabel(labels, { text: 'Membran Inti Melebur', x: 145, y: 360, tx: 288, ty: 330, dotColor: '#584E40' });
+            drawPrecisionLabel(labels, { text: 'Sentrosom & Benang Spindel', x: 675, y: 215, tx: pR, ty: cy - 10, dotColor: '#C86D3B' });
+          }
+        } else if (step === 2) {
+          // Metafase
+          main.appendChild(svgEl('line', { x1: cx, y1: 88, x2: cx, y2: 472, stroke: '#8C7E6A', 'stroke-width': '1.8', 'stroke-dasharray': '6,5' }));
+          const rows = [
+            { y: 155, len: 58, c: '#2E5E8A' },
+            { y: 238, len: 58, c: '#A84A6B' },
+            { y: 322, len: 40, c: '#2E5E8A' },
+            { y: 398, len: 40, c: '#A84A6B' }
+          ];
+          rows.forEach(r => {
+            main.appendChild(svgEl('line', { x1: pL, y1: cy, x2: cx, y2: r.y, stroke: '#C86D3B', 'stroke-width': '1.8' }));
+            main.appendChild(svgEl('line', { x1: pR, y1: cy, x2: cx, y2: r.y, stroke: '#C86D3B', 'stroke-width': '1.8' }));
+            drawChrom(main, { x: cx, y: r.y, len: r.len, color: r.c, duplicated: true });
+          });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, { text: 'Bidang Ekuator (Tengah Sel)', x: 665, y: 135, tx: cx + 8, ty: 155, dotColor: '#2E5E8A' });
+            drawPrecisionLabel(labels, { text: 'Benang Spindel di Sentromer', x: 150, y: 365, tx: 305, ty: 338, dotColor: '#C86D3B' });
+          }
+        } else if (step === 3) {
+          // Anafase
+          const shift = 82 + Math.abs(pulse) * 3;
+          const rows = [
+            { y: 155, len: 58, c: '#2E5E8A' },
+            { y: 238, len: 58, c: '#A84A6B' },
+            { y: 322, len: 40, c: '#2E5E8A' },
+            { y: 398, len: 40, c: '#A84A6B' }
+          ];
+          rows.forEach(r => {
+            main.appendChild(svgEl('line', { x1: pL, y1: cy, x2: cx - shift, y2: r.y, stroke: '#C86D3B', 'stroke-width': '1.8' }));
+            main.appendChild(svgEl('line', { x1: pR, y1: cy, x2: cx + shift, y2: r.y, stroke: '#C86D3B', 'stroke-width': '1.8' }));
+            drawChrom(main, { x: cx - shift, y: r.y, len: r.len, color: r.c, duplicated: false });
+            drawChrom(main, { x: cx + shift, y: r.y, len: r.len, color: r.c, duplicated: false });
+          });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: 'Kromatid Saudara Berpisah ke Kutub Berlawanan',
+              x: 410, y: 46, tx: cx - shift, ty: 155,
+              dotColor: '#3B7355', bgColor: '#EEF4EF', borderColor: '#3B7355'
+            });
+          }
+        }
+      } else {
+        // Telofase & Sitokinesis -> 2 Sel Anakan Diploid (2n = 4) Identik
+        [235, 585].forEach((cellX, idx) => {
+          main.appendChild(svgEl('circle', { cx: cellX, cy, r: '152', fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '3' }));
+          main.appendChild(svgEl('circle', { cx: cellX, cy, r: '98', fill: '#F7F3EA', stroke: '#2E5E8A', 'stroke-width': '2.2' }));
+          drawChrom(main, { x: cellX - 34, y: cy - 26, len: 52, color: '#2E5E8A', duplicated: false });
+          drawChrom(main, { x: cellX + 32, y: cy - 24, len: 52, color: '#A84A6B', duplicated: false });
+          drawChrom(main, { x: cellX - 28, y: cy + 34, len: 34, color: '#2E5E8A', duplicated: false });
+          drawChrom(main, { x: cellX + 34, y: cy + 32, len: 34, color: '#A84A6B', duplicated: false });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: `Sel Anakan ${idx + 1} : Diploid (2n = 4) Identik`,
+              x: cellX, y: 485, tx: cellX, ty: 432,
+              dotColor: '#3B7355', bgColor: '#EEF4EF', borderColor: '#3B7355'
+            });
+          }
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2B: MEIOSIS (PEMBENTUKAN SEL KELAMIN, 2n = 4 -> n = 2)
+    // -------------------------------------------------------------------------
+    function draw2B_Meiosis(main, labels, step, t) {
+      const cx = 410;
+      const cy = 280;
+      const showLbl = state.showCellLabels;
+
+      if (step <= 2) {
+        main.appendChild(svgEl('ellipse', {
+          cx, cy, rx: 245, ry: 205, fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '3'
+        }));
+
+        if (step === 0) {
+          main.appendChild(svgEl('circle', { cx, cy, r: '122', fill: '#F7F3EA', stroke: '#2E5E8A', 'stroke-width': '2.6' }));
+          main.appendChild(svgEl('path', { d: 'M 345 245 Q 410 195 475 250 T 355 315', fill: 'none', stroke: '#2E5E8A', 'stroke-width': '3' }));
+          main.appendChild(svgEl('path', { d: 'M 355 330 Q 420 275 475 305 T 365 230', fill: 'none', stroke: '#A84A6B', 'stroke-width': '3' }));
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: 'Penggandaan DNA Hanya 1 Kali di Awal Meiosis',
+              x: 410, y: 46, tx: 410, ty: 158,
+              dotColor: '#2E5E8A'
+            });
+          }
+        } else if (step === 1) {
+          // Profase I: Pasangan Homolog & Pindah Silang
+          drawChrom(main, { x: 392, y: 215, len: 64, color: '#2E5E8A', duplicated: true, tipColor: '#A84A6B' });
+          drawChrom(main, { x: 428, y: 215, len: 64, color: '#A84A6B', duplicated: true, tipColor: '#2E5E8A' });
+          drawChrom(main, { x: 394, y: 342, len: 42, color: '#2E5E8A', duplicated: true });
+          drawChrom(main, { x: 426, y: 342, len: 42, color: '#A84A6B', duplicated: true });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: 'Pasangan Kromosom Homolog (Ayah & Ibu)',
+              x: 155, y: 205, tx: 384, ty: 205,
+              dotColor: '#2E5E8A'
+            });
+            drawPrecisionLabel(labels, {
+              text: 'Pindah Silang (Tukar Segmen Gen)',
+              x: 665, y: 245, tx: 410, ty: 242,
+              dotColor: '#3B7355', bgColor: '#EEF4EF', borderColor: '#3B7355'
+            });
+          }
+        } else {
+          // Metafase I & Anafase I: Pasangan Homolog Berpisah
+          const shift = 78;
+          drawChrom(main, { x: cx - shift, y: 215, len: 64, color: '#2E5E8A', duplicated: true, tipColor: '#A84A6B' });
+          drawChrom(main, { x: cx + shift, y: 215, len: 64, color: '#A84A6B', duplicated: true, tipColor: '#2E5E8A' });
+          drawChrom(main, { x: cx - shift, y: 342, len: 42, color: '#2E5E8A', duplicated: true });
+          drawChrom(main, { x: cx + shift, y: 342, len: 42, color: '#A84A6B', duplicated: true });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: 'Kromosom Homolog Berpisah (2n → n)',
+              x: 410, y: 46, tx: cx - shift, ty: 183,
+              dotColor: '#A84A6B', bgColor: '#FBF1E8', borderColor: '#C86D3B'
+            });
+            drawPrecisionLabel(labels, {
+              text: 'Kromatid Saudara Masih Menyatu',
+              x: 410, y: 515, tx: cx + shift, ty: 342,
+              dotColor: '#584E40'
+            });
+          }
+        }
+      } else if (step === 3) {
+        // Meiosis II
+        const cells = [
+          { x: 235, c1: '#2E5E8A', tip: '#A84A6B', c2: '#2E5E8A' },
+          { x: 585, c1: '#A84A6B', tip: '#2E5E8A', c2: '#A84A6B' }
+        ];
+        cells.forEach(c => {
+          main.appendChild(svgEl('ellipse', { cx: c.x, cy, rx: '158', ry: '175', fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '2.8' }));
+          drawChrom(main, { x: c.x - 52, y: 222, len: 56, color: c.c1, duplicated: false });
+          drawChrom(main, { x: c.x + 52, y: 222, len: 56, color: c.c1, duplicated: false, tipColor: c.tip });
+          drawChrom(main, { x: c.x - 52, y: 338, len: 38, color: c.c2, duplicated: false });
+          drawChrom(main, { x: c.x + 52, y: 338, len: 38, color: c.c2, duplicated: false });
+        });
+        if (showLbl) {
+          drawPrecisionLabel(labels, {
+            text: 'Meiosis II : Kromatid Saudara Berpisah Tanpa Duplikasi DNA',
+            x: 410, y: 48, tx: 287, ty: 222,
+            dotColor: '#2E5E8A'
+          });
+        }
+      } else {
+        // Hasil Akhir: 4 Sel Kelamin Haploid (n = 2)
+        const gametes = [
+          { x: 118, name: 'Gamet 1 (n = 2)', c1: '#2E5E8A', tip: null, c2: '#2E5E8A' },
+          { x: 312, name: 'Gamet 2 (Unik)', c1: '#2E5E8A', tip: '#A84A6B', c2: '#2E5E8A' },
+          { x: 508, name: 'Gamet 3 (Unik)', c1: '#A84A6B', tip: '#2E5E8A', c2: '#A84A6B' },
+          { x: 702, name: 'Gamet 4 (n = 2)', c1: '#A84A6B', tip: null, c2: '#A84A6B' }
+        ];
+        gametes.forEach(g => {
+          main.appendChild(svgEl('circle', { cx: g.x, cy: 275, r: '84', fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '2.6' }));
+          main.appendChild(svgEl('circle', { cx: g.x, cy: 275, r: '56', fill: '#F7F3EA', stroke: '#3B7355', 'stroke-width': '2' }));
+          drawChrom(main, { x: g.x - 18, y: 272, len: 50, color: g.c1, duplicated: false, tipColor: g.tip });
+          drawChrom(main, { x: g.x + 20, y: 278, len: 34, color: g.c2, duplicated: false });
+
+          if (showLbl) {
+            drawPrecisionLabel(labels, {
+              text: g.name,
+              x: g.x, y: 405, tx: g.x, ty: 359,
+              dotColor: g.tip ? '#3B7355' : '#2E5E8A',
+              bgColor: g.tip ? '#EEF4EF' : '#FFFDF9'
+            });
+          }
+        });
+        if (showLbl) {
+          drawPrecisionLabel(labels, {
+            text: 'Terbentuk 4 Sel Kelamin Haploid (n = 2) dengan Kombinasi Sifat Unik',
+            x: 410, y: 65,
+            bgColor: '#EEF4EF', borderColor: '#3B7355'
+          });
+        }
+      }
+    }
+
+    // Helper menggambar tanaman kacang ercis (Tinggi/Pendek atau Bunga Ungu/Putih)
+    function drawPeaSpecimen(parent, { x, y, domPheno = true, geno = 'TT', phenoText = 'Batang Tinggi', trait = 'T', highlight = false }) {
+      const g = svgEl('g');
+      if (highlight) {
+        g.appendChild(svgEl('rect', {
+          x: x - 68, y: y - 155, width: 136, height: 205, rx: 12,
+          fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.4'
+        }));
+      }
+
+      // Pot terakota
+      g.appendChild(svgEl('rect', { x: x - 26, y: y, width: 52, height: 12, rx: 4, fill: '#9E5026' }));
+
+      const isTall = trait === 'T' ? domPheno : true;
+      const stemH = isTall ? 118 : 54;
+      const topY = y - stemH;
+
+      // Batang hijau sage
+      g.appendChild(svgEl('line', { x1: x, y1: y, x2: x, y2: topY, stroke: '#3B7355', 'stroke-width': '6', 'stroke-linecap': 'round' }));
+
+      const leaves = isTall ? [y - 32, y - 64, y - 94] : [y - 22, y - 42];
+      leaves.forEach((ly, i) => {
+        const dir = i % 2 === 0 ? -1 : 1;
+        g.appendChild(svgEl('ellipse', {
+          cx: x + dir * 16, cy: ly, rx: '14', ry: '6',
+          transform: `rotate(${dir * -20} ${x + dir * 16} ${ly})`,
+          fill: '#5B9A77', stroke: '#2B573F', 'stroke-width': '1.2'
+        }));
+      });
+
+      // Bunga di pucuk (Ungu #7E3F8F vs Putih #FFFDF9 jika trait === 'U', atau Merah Jambu lembut jika trait === 'T')
+      const flowerFill = trait === 'U' ? (domPheno ? '#7E3F8F' : '#FFFDF9') : '#C86D3B';
+      const flowerStroke = trait === 'U' ? (domPheno ? '#4A1F56' : '#8C7E6A') : '#8A441E';
+      g.appendChild(svgEl('circle', { cx: x, cy: topY - 6, r: '10', fill: flowerFill, stroke: flowerStroke, 'stroke-width': '2' }));
+
+      drawMiniPill(g, {
+        text: `${geno} (${phenoText})`,
+        x, y: y + 26,
+        bgColor: domPheno ? '#3B7355' : '#C86D3B'
+      });
+      parent.appendChild(g);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3A: PERSILANGAN MONOHIBRID (1 SIFAT BEDA: T/t atau U/u)
+    // -------------------------------------------------------------------------
+    function draw3A_Monohybrid(main, labels, step, t) {
+      const dom = state.monoTrait;
+      const rec = dom.toLowerCase();
+      const domName = dom === 'T' ? 'Batang Tinggi' : 'Bunga Ungu';
+      const recName = dom === 'T' ? 'Batang Pendek' : 'Bunga Putih';
+
+      if (step === 0) {
+        drawPeaSpecimen(main, { x: 255, y: 340, domPheno: true, geno: `${dom}${dom}`, phenoText: domName, trait: dom });
+        drawPeaSpecimen(main, { x: 565, y: 340, domPheno: false, geno: `${rec}${rec}`, phenoText: recName, trait: dom });
+
+        const xTxt = svgEl('text', { x: 410, y: 290, 'text-anchor': 'middle', 'font-size': '32', 'font-weight': '700', fill: '#584E40' });
+        xTxt.textContent = '×';
+        main.appendChild(xTxt);
+
+        drawPrecisionLabel(labels, { text: `Induk Murni Dominan (${dom}${dom})`, x: 255, y: 120, tx: 255, ty: 205, dotColor: '#3B7355' });
+        drawPrecisionLabel(labels, { text: `Induk Murni Resesif (${rec}${rec})`, x: 565, y: 120, tx: 565, ty: 205, dotColor: '#C86D3B' });
+
+      } else if (step === 1) {
+        drawMiniPill(main, { text: `Induk ${dom}${dom}`, x: 245, y: 80, bgColor: '#3B7355' });
+        drawMiniPill(main, { text: `Induk ${rec}${rec}`, x: 575, y: 80, bgColor: '#C86D3B' });
+
+        main.appendChild(svgEl('line', { x1: 245, y1: 96, x2: 335, y2: 175, stroke: '#2E5E8A', 'stroke-width': '2.2', 'marker-end': 'url(#arr-blue)' }));
+        main.appendChild(svgEl('line', { x1: 575, y1: 96, x2: 485, y2: 175, stroke: '#C86D3B', 'stroke-width': '2.2', 'marker-end': 'url(#arr-terra)' }));
+
+        main.appendChild(svgEl('circle', { cx: 345, cy: 198, r: '26', fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.4' }));
+        const g1 = svgEl('text', { x: 345, y: 198, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '16', 'font-weight': '700', fill: '#1F422E' });
+        g1.textContent = dom;
+        main.appendChild(g1);
+
+        main.appendChild(svgEl('circle', { cx: 475, cy: 198, r: '26', fill: '#FBF1E8', stroke: '#C86D3B', 'stroke-width': '2.4' }));
+        const g2 = svgEl('text', { x: 475, y: 198, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '16', 'font-weight': '700', fill: '#8A441E' });
+        g2.textContent = rec;
+        main.appendChild(g2);
+
+        main.appendChild(svgEl('line', { x1: 365, y1: 218, x2: 400, y2: 280, stroke: '#584E40', 'stroke-width': '2.2' }));
+        main.appendChild(svgEl('line', { x1: 455, y1: 218, x2: 420, y2: 280, stroke: '#584E40', 'stroke-width': '2.2' }));
+
+        drawPeaSpecimen(main, { x: 410, y: 455, domPheno: true, geno: `F1: ${dom}${rec}`, phenoText: `100% ${domName}`, trait: dom });
+
+        drawPrecisionLabel(labels, { text: `Gamet ${dom} (Hukum I Mendel)`, x: 165, y: 198, tx: 318, ty: 198, dotColor: '#3B7355' });
+        drawPrecisionLabel(labels, { text: `Gamet ${rec} (Hukum I Mendel)`, x: 655, y: 198, tx: 502, ty: 198, dotColor: '#C86D3B' });
+
+      } else if (step === 2) {
+        drawPeaSpecimen(main, { x: 245, y: 280, domPheno: true, geno: `F1: ${dom}${rec}`, phenoText: domName, trait: dom });
+        drawPeaSpecimen(main, { x: 575, y: 280, domPheno: true, geno: `F1: ${dom}${rec}`, phenoText: domName, trait: dom });
+
+        const xTxt = svgEl('text', { x: 410, y: 230, 'text-anchor': 'middle', 'font-size': '30', 'font-weight': '700', fill: '#584E40' });
+        xTxt.textContent = '×';
+        main.appendChild(xTxt);
+
+        const gList = [
+          { x: 185, y: 420, txt: `${dom} (50%)`, col: '#3B7355' },
+          { x: 305, y: 420, txt: `${rec} (50%)`, col: '#C86D3B' },
+          { x: 515, y: 420, txt: `${dom} (50%)`, col: '#3B7355' },
+          { x: 635, y: 420, txt: `${rec} (50%)`, col: '#C86D3B' }
+        ];
+        gList.forEach(item => {
+          main.appendChild(svgEl('circle', { cx: item.x, cy: item.y, r: '30', fill: '#FFFDF9', stroke: item.col, 'stroke-width': '2.5' }));
+          const tx = svgEl('text', { x: item.x, y: item.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '13', 'font-weight': '700', fill: item.col });
+          tx.textContent = item.txt;
+          main.appendChild(tx);
+        });
+
+        drawPrecisionLabel(labels, {
+          text: `Segregasi Gamet F1 : Alel ${dom} dan ${rec} Memisah Sama Banyak`,
+          x: 410, y: 505,
+          bgColor: '#EEF4EF', borderColor: '#3B7355'
+        });
+
+      } else {
+        // Tahap 4: 4 Keturunan F2 (3 Dominan : 1 Resesif)
+        const f2 = [
+          { x: 132, domPheno: true, geno: `${dom}${dom}`, phenoText: domName },
+          { x: 317, domPheno: true, geno: `${dom}${rec}`, phenoText: domName },
+          { x: 503, domPheno: true, geno: `${dom}${rec}`, phenoText: domName },
+          { x: 688, domPheno: false, geno: `${rec}${rec}`, phenoText: recName }
+        ];
+
+        f2.forEach((p, idx) => {
+          drawPeaSpecimen(main, {
+            x: p.x, y: 390, domPheno: p.domPheno, geno: p.geno,
+            phenoText: p.phenoText, trait: dom, highlight: idx === state.monoCellIdx
+          });
+        });
+
+        drawPrecisionLabel(labels, {
+          text: `Rasio Fenotipe F2 = 3 ${domName} : 1 ${recName}`,
+          x: 410, y: 65,
+          bgColor: '#EEF4EF', borderColor: '#3B7355'
+        });
+        drawPrecisionLabel(labels, {
+          text: `Sifat Resesif (${rec}${rec}) Muncul Kembali!`,
+          x: 675, y: 165, tx: 688, ty: 260,
+          dotColor: '#C86D3B', bgColor: '#FBF1E8', borderColor: '#C86D3B'
+        });
+      }
+    }
+
+    // Helper menggambar biji kacang ercis (Bulat/Kisut, Kuning/Hijau)
+    function drawPeaSeedIcon(parent, { x, y, r = 24, round = true, yellow = true, label = '' }) {
+      const fill = yellow ? '#E8B84B' : '#4C8C68';
+      const stroke = yellow ? '#9A6E14' : '#244E37';
+      if (round) {
+        parent.appendChild(svgEl('circle', { cx: x, cy: y, r, fill, stroke, 'stroke-width': '2.4' }));
+      } else {
+        const s = r / 24;
+        const d = `M ${x} ${y - 24 * s} C ${x + 10 * s} ${y - 26 * s}, ${x + 18 * s} ${y - 16 * s}, ${x + 24 * s} ${y - 10 * s} C ${x + 27 * s} ${y}, ${x + 21 * s} ${y + 10 * s}, ${x + 22 * s} ${y + 16 * s} C ${x + 15 * s} ${y + 23 * s}, ${x + 6 * s} ${y + 22 * s}, ${x} ${y + 25 * s} C ${x - 10 * s} ${y + 24 * s}, ${x - 18 * s} ${y + 18 * s}, ${x - 23 * s} ${y + 12 * s} C ${x - 26 * s} ${y + 2 * s}, ${x - 21 * s} ${y - 8 * s}, ${x - 22 * s} ${y - 15 * s} C ${x - 14 * s} ${y - 21 * s}, ${x - 7 * s} ${y - 22 * s}, ${x} ${y - 24 * s} Z`;
+        parent.appendChild(svgEl('path', { d, fill, stroke, 'stroke-width': '2.4' }));
+      }
+      if (label) {
+        drawMiniPill(parent, { text: label, x, y: y + r + 20, bgColor: yellow ? '#9A6E14' : '#2B573F' });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3B: PERSILANGAN DIHIBRID (BBKK x bbkk & TABEL PUNNETT 4x4 INTERAKTIF)
+    // -------------------------------------------------------------------------
+    function draw3B_Dihybrid(main, labels, step, t) {
+      if (step === 0) {
+        drawPeaSeedIcon(main, { x: 255, y: 265, r: 42, round: true, yellow: true, label: 'BBKK (Bulat-Kuning)' });
+        drawPeaSeedIcon(main, { x: 565, y: 265, r: 42, round: false, yellow: false, label: 'bbkk (Kisut-Hijau)' });
+
+        const xTxt = svgEl('text', { x: 410, y: 270, 'text-anchor': 'middle', 'font-size': '32', 'font-weight': '700', fill: '#584E40' });
+        xTxt.textContent = '×';
+        main.appendChild(xTxt);
+
+        drawPrecisionLabel(labels, { text: 'Gamet Induk 1 : BK', x: 255, y: 400, tx: 255, ty: 335, dotColor: '#9A6E14' });
+        drawPrecisionLabel(labels, { text: 'Gamet Induk 2 : bk', x: 565, y: 400, tx: 565, ty: 335, dotColor: '#3B7355' });
+
+      } else if (step === 1) {
+        drawMiniPill(main, { text: 'Gamet BK', x: 280, y: 120, bgColor: '#9A6E14' });
+        drawMiniPill(main, { text: 'Gamet bk', x: 540, y: 120, bgColor: '#3B7355' });
+
+        main.appendChild(svgEl('line', { x1: 295, y1: 138, x2: 385, y2: 235, stroke: '#584E40', 'stroke-width': '2.2', 'marker-end': 'url(#arr-slate)' }));
+        main.appendChild(svgEl('line', { x1: 525, y1: 138, x2: 435, y2: 235, stroke: '#584E40', 'stroke-width': '2.2', 'marker-end': 'url(#arr-slate)' }));
+
+        drawPeaSeedIcon(main, { x: 410, y: 305, r: 46, round: true, yellow: true, label: 'F1 : BbKk (100% Bulat-Kuning)' });
+
+      } else if (step === 2) {
+        drawPeaSeedIcon(main, { x: 410, y: 135, r: 34, round: true, yellow: true, label: 'Induk F1 : BbKk' });
+        const gametes = [
+          { x: 145, code: 'BK', desc: 'Bulat-Kuning (25%)', col: '#9A6E14' },
+          { x: 322, code: 'Bk', desc: 'Kombinasi Baru (25%)', col: '#3B7355' },
+          { x: 498, code: 'bK', desc: 'Kombinasi Baru (25%)', col: '#C86D3B' },
+          { x: 675, code: 'bk', desc: 'Kisut-Hijau (25%)', col: '#2E5E8A' }
+        ];
+        gametes.forEach(gm => {
+          main.appendChild(svgEl('line', { x1: 410, y1: 205, x2: gm.x, y2: 310, stroke: gm.col, 'stroke-width': '2.2', 'marker-end': 'url(#arr-slate)' }));
+          main.appendChild(svgEl('circle', { cx: gm.x, cy: 350, r: '34', fill: '#FFFDF9', stroke: gm.col, 'stroke-width': '2.6' }));
+          const tx = svgEl('text', { x: gm.x, y: 350, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '15', 'font-weight': '700', fill: gm.col });
+          tx.textContent = gm.code;
+          main.appendChild(tx);
+
+          drawPrecisionLabel(labels, {
+            text: gm.desc,
+            x: gm.x, y: 432, tx: gm.x, ty: 384,
+            dotColor: gm.col
+          });
+        });
+
+      } else {
+        // Tahap 4: Tabel Punnett 4x4 Interaktif Langsung di Kanvas Tengah (viewBox 820x560)
+        const gametes = ['BK', 'Bk', 'bK', 'bk'];
+        const startX = 115;
+        const startY = 82;
+        const cellW = 112;
+        const cellH = 82;
+
+        // Header Kolom & Baris
+        drawMiniPill(main, { text: '♀ \\ ♂', x: startX + 35, y: startY + 20, bgColor: '#584E40' });
+        gametes.forEach((g, i) => {
+          drawMiniPill(main, { text: g, x: startX + 85 + i * cellW + cellW / 2, y: startY + 20, bgColor: '#2E5E8A' });
+          drawMiniPill(main, { text: g, x: startX + 35, y: startY + 42 + i * cellH + cellH / 2, bgColor: '#A84A6B' });
+        });
+
+        let selectedCellInfo = null;
+
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const idx = r * 4 + c;
+            const g1 = gametes[r];
+            const g2 = gametes[c];
+            const bPart = [g1[0], g2[0]].sort().join('');
+            const kPart = [g1[1], g2[1]].sort().join('');
+            const geno = bPart + kPart;
+            const isRound = geno.includes('B');
+            const isYellow = geno.includes('K');
+
+            let cat = 'bk';
+            let pheno = 'Kisut-Hijau';
+            if (isRound && isYellow) { cat = 'BK'; pheno = 'Bulat-Kuning'; }
+            else if (isRound && !isYellow) { cat = 'Bk'; pheno = 'Bulat-Hijau'; }
+            else if (!isRound && isYellow) { cat = 'bK'; pheno = 'Kisut-Kuning'; }
+
+            const dimmed = state.dihybridFilter !== 'ALL' && state.dihybridFilter !== cat;
+            const isSel = idx === state.dihybridCellIdx;
+
+            if (isSel) {
+              selectedCellInfo = { idx, g1, g2, geno, pheno, isRound, isYellow };
+            }
+
+            const cx = startX + 85 + c * cellW;
+            const cy = startY + 42 + r * cellH;
+
+            const cellG = svgEl('g', {
+              style: 'cursor: pointer;',
+              opacity: dimmed ? '0.24' : '1'
+            });
+            cellG.onclick = () => setDihybridCell(idx);
+
+            cellG.appendChild(svgEl('rect', {
+              x: cx + 3, y: cy + 3, width: cellW - 6, height: cellH - 6, rx: 8,
+              fill: isSel ? '#EEF4EF' : '#FFFDF9',
+              stroke: isSel ? '#2E5E8A' : '#8C7E6A',
+              'stroke-width': isSel ? '2.6' : '1.4'
+            }));
+
+            drawPeaSeedIcon(cellG, { x: cx + cellW / 2, y: cy + 29, r: 15, round: isRound, yellow: isYellow });
+
+            const gTxt = svgEl('text', {
+              x: cx + cellW / 2, y: cy + 61,
+              'text-anchor': 'middle', 'dominant-baseline': 'central',
+              'font-size': '12', 'font-weight': '700', fill: '#231F1A'
+            });
+            gTxt.textContent = geno;
+            cellG.appendChild(gTxt);
+
+            main.appendChild(cellG);
+          }
+        }
+
+        // Bar Informasi Kotak Terpilih di Bawah Tabel Punnett 4x4
+        if (selectedCellInfo) {
+          drawPrecisionLabel(labels, {
+            text: `Kotak #${selectedCellInfo.idx + 1} (${selectedCellInfo.g1} × ${selectedCellInfo.g2}) = Genotipe ${selectedCellInfo.geno} (${selectedCellInfo.pheno}) | Rasio 9 : 3 : 3 : 1`,
+            x: 410, y: 505,
+            bgColor: '#EEF4EF', borderColor: '#3B7355'
+          });
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4A: PENENTUAN JENIS KELAMIN (XX DAN XY)
+    // -------------------------------------------------------------------------
+    function draw4A_HumanSex(main, labels, step, t) {
+      if (step === 0) {
+        // Sel Tubuh Perempuan (44A + XX) vs Laki-laki (44A + XY)
+        main.appendChild(svgEl('rect', { x: 95, y: 120, width: 280, height: 310, rx: 14, fill: '#F9EFF3', stroke: '#A84A6B', 'stroke-width': '2.4' }));
+        drawMiniPill(main, { text: 'Sel Tubuh Perempuan (44A + XX)', x: 235, y: 148, bgColor: '#A84A6B' });
+        drawChrom(main, { x: 205, y: 275, len: 72, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 265, y: 275, len: 72, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Sepasang Kromosom X (XX)', x: 235, y: 382, tx: 235, ty: 315, dotColor: '#A84A6B' });
+
+        main.appendChild(svgEl('rect', { x: 445, y: 120, width: 280, height: 310, rx: 14, fill: '#EDF2F7', stroke: '#2E5E8A', 'stroke-width': '2.4' }));
+        drawMiniPill(main, { text: 'Sel Tubuh Laki-laki (44A + XY)', x: 585, y: 148, bgColor: '#2E5E8A' });
+        drawChrom(main, { x: 555, y: 275, len: 72, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 615, y: 290, len: 38, color: '#2E5E8A', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Kromosom X dan Y (XY)', x: 585, y: 382, tx: 615, ty: 312, dotColor: '#2E5E8A' });
+
+      } else if (step === 1) {
+        // Pembentukan Ovum (100% X) & Sperma (50% X, 50% Y)
+        drawMiniPill(main, { text: 'Ibu (44A + XX)', x: 225, y: 95, bgColor: '#A84A6B' });
+        main.appendChild(svgEl('circle', { cx: 225, cy: 275, r: '66', fill: '#F9EFF3', stroke: '#A84A6B', 'stroke-width': '2.8' }));
+        drawChrom(main, { x: 225, y: 275, len: 56, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: '100% Sel Telur Membawa X (22A + X)', x: 225, y: 405, tx: 225, ty: 341, dotColor: '#A84A6B' });
+
+        drawMiniPill(main, { text: 'Ayah (44A + XY)', x: 585, y: 95, bgColor: '#2E5E8A' });
+
+        // Sperma X
+        main.appendChild(svgEl('circle', { cx: 505, cy: 275, r: '44', fill: '#F9EFF3', stroke: '#A84A6B', 'stroke-width': '2.4' }));
+        main.appendChild(svgEl('path', { d: 'M 505 319 Q 492 348 510 375', fill: 'none', stroke: '#A84A6B', 'stroke-width': '2.4' }));
+        drawChrom(main, { x: 505, y: 275, len: 46, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Sperma X (50%)', x: 485, y: 422, tx: 505, ty: 319, dotColor: '#A84A6B' });
+
+        // Sperma Y
+        main.appendChild(svgEl('circle', { cx: 665, cy: 275, r: '44', fill: '#EDF2F7', stroke: '#2E5E8A', 'stroke-width': '2.4' }));
+        main.appendChild(svgEl('path', { d: 'M 665 319 Q 652 348 670 375', fill: 'none', stroke: '#2E5E8A', 'stroke-width': '2.4' }));
+        drawChrom(main, { x: 665, y: 280, len: 28, color: '#2E5E8A', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Sperma Y (50%)', x: 685, y: 422, tx: 665, ty: 319, dotColor: '#2E5E8A' });
+
+      } else if (step === 2) {
+        // Animasi Pembuahan (Fertilisasi)
+        const isY = state.spermChoice === 'Y';
+        const swim = Math.sin(t * 3.5) * 6;
+
+        main.appendChild(svgEl('circle', { cx: 205, cy: 280, r: '68', fill: '#F9EFF3', stroke: '#A84A6B', 'stroke-width': '2.8' }));
+        drawChrom(main, { x: 205, y: 280, len: 56, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Sel Telur (22A + X)', x: 205, y: 170, tx: 205, ty: 212, dotColor: '#A84A6B' });
+
+        const sx = 355 + swim;
+        main.appendChild(svgEl('circle', {
+          cx: sx, cy: 280, r: '36',
+          fill: isY ? '#EDF2F7' : '#F9EFF3',
+          stroke: isY ? '#2E5E8A' : '#A84A6B', 'stroke-width': '2.6'
+        }));
+        main.appendChild(svgEl('path', {
+          d: `M ${sx + 36} 280 Q ${sx + 62} 266 ${sx + 88} 280`,
+          fill: 'none', stroke: isY ? '#2E5E8A' : '#A84A6B', 'stroke-width': '2.6'
+        }));
+        drawChrom(main, {
+          x: sx, y: isY ? 284 : 280, len: isY ? 28 : 46,
+          color: isY ? '#2E5E8A' : '#A84A6B', duplicated: false
+        });
+        drawPrecisionLabel(labels, {
+          text: isY ? 'Sperma Pembawa Y' : 'Sperma Pembawa X',
+          x: 375, y: 170, tx: sx, ty: 244,
+          dotColor: isY ? '#2E5E8A' : '#A84A6B'
+        });
+
+        main.appendChild(svgEl('line', { x1: 465, y1: 280, x2: 545, y2: 280, stroke: '#584E40', 'stroke-width': '2.6', 'marker-end': 'url(#arr-slate)' }));
+
+        main.appendChild(svgEl('circle', {
+          cx: 635, cy: 280, r: '74',
+          fill: isY ? '#EDF2F7' : '#F9EFF3',
+          stroke: isY ? '#2E5E8A' : '#A84A6B', 'stroke-width': '3'
+        }));
+        drawChrom(main, { x: 612, y: 280, len: 56, color: '#A84A6B', duplicated: false });
+        drawChrom(main, {
+          x: 658, y: isY ? 288 : 280, len: isY ? 30 : 56,
+          color: isY ? '#2E5E8A' : '#A84A6B', duplicated: false
+        });
+
+        drawPrecisionLabel(labels, {
+          text: isY ? 'Zigot 44A + XY → Laki-laki' : 'Zigot 44A + XX → Perempuan',
+          x: 635, y: 410, tx: 635, ty: 354,
+          dotColor: isY ? '#2E5E8A' : '#A84A6B',
+          bgColor: isY ? '#EDF2F7' : '#F9EFF3'
+        });
+
+      } else {
+        // Peluang 50% : 50%
+        main.appendChild(svgEl('rect', { x: 130, y: 155, width: 250, height: 245, rx: 14, fill: '#F9EFF3', stroke: '#A84A6B', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 230, y: 255, len: 58, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 280, y: 255, len: 58, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: '50% Peluang Perempuan (XX)', x: 255, y: 355, dotColor: '#A84A6B' });
+
+        main.appendChild(svgEl('rect', { x: 440, y: 155, width: 250, height: 245, rx: 14, fill: '#EDF2F7', stroke: '#2E5E8A', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 540, y: 255, len: 58, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 590, y: 265, len: 32, color: '#2E5E8A', duplicated: false });
+        drawPrecisionLabel(labels, { text: '50% Peluang Laki-laki (XY)', x: 565, y: 355, dotColor: '#2E5E8A' });
+
+        drawPrecisionLabel(labels, {
+          text: 'Setiap Kehamilan Memiliki Peluang 50% Perempuan : 50% Laki-laki',
+          x: 410, y: 82,
+          bgColor: '#EEF4EF', borderColor: '#3B7355'
+        });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4B: GAGAL BERPISAH (NONDISJUNCTION) & SINDROM DOWN (TRISOMI 21)
+    // -------------------------------------------------------------------------
+    function draw4B_Nondisjunction(main, labels, step, t) {
+      if (step === 0) {
+        // Pembelahan Meiosis Normal (23 & 23)
+        main.appendChild(svgEl('circle', { cx: 195, cy: 280, r: '82', fill: '#FFFDF9', stroke: '#584E40', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 175, y: 280, len: 52, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 215, y: 280, len: 52, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Pasangan Kromosom No. 21 (Normal)', x: 195, y: 155, tx: 195, ty: 198, dotColor: '#584E40' });
+
+        main.appendChild(svgEl('line', { x1: 285, y1: 255, x2: 435, y2: 185, stroke: '#3B7355', 'stroke-width': '2.4', 'marker-end': 'url(#arr-sage)' }));
+        main.appendChild(svgEl('line', { x1: 285, y1: 305, x2: 435, y2: 375, stroke: '#3B7355', 'stroke-width': '2.4', 'marker-end': 'url(#arr-sage)' }));
+
+        main.appendChild(svgEl('circle', { cx: 500, cy: 175, r: '56', fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.5' }));
+        drawChrom(main, { x: 500, y: 175, len: 48, color: '#2E5E8A', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Gamet Normal (n = 23)', x: 685, y: 175, tx: 556, ty: 175, dotColor: '#3B7355' });
+
+        main.appendChild(svgEl('circle', { cx: 500, cy: 385, r: '56', fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.5' }));
+        drawChrom(main, { x: 500, y: 385, len: 48, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Gamet Normal (n = 23)', x: 685, y: 385, tx: 556, ty: 385, dotColor: '#3B7355' });
+
+      } else if (step === 1) {
+        // Gagal Berpisah (Nondisjunction)
+        main.appendChild(svgEl('circle', { cx: 195, cy: 280, r: '82', fill: '#FBF1E8', stroke: '#C86D3B', 'stroke-width': '2.8' }));
+        drawChrom(main, { x: 182, y: 280, len: 52, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 208, y: 280, len: 52, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Pasangan Kromosom 21 Gagal Memisah!', x: 195, y: 155, tx: 195, ty: 198, dotColor: '#C86D3B', bgColor: '#FBF1E8' });
+
+        main.appendChild(svgEl('line', { x1: 285, y1: 255, x2: 435, y2: 185, stroke: '#C86D3B', 'stroke-width': '2.5', 'marker-end': 'url(#arr-terra)' }));
+        main.appendChild(svgEl('line', { x1: 285, y1: 305, x2: 435, y2: 375, stroke: '#8C7E6A', 'stroke-width': '2', 'stroke-dasharray': '6,4' }));
+
+        main.appendChild(svgEl('circle', { cx: 500, cy: 175, r: '58', fill: '#FBF1E8', stroke: '#C86D3B', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 485, y: 175, len: 48, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 515, y: 175, len: 48, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Kelebihan 1 (n + 1 = 24)', x: 690, y: 175, tx: 558, ty: 175, dotColor: '#C86D3B', bgColor: '#FBF1E8' });
+
+        main.appendChild(svgEl('circle', { cx: 500, cy: 385, r: '58', fill: '#F7F3EA', stroke: '#8C7E6A', 'stroke-width': '2.2' }));
+        drawPrecisionLabel(labels, { text: 'Kekurangan 1 (n − 1 = 22)', x: 690, y: 385, tx: 558, ty: 385, dotColor: '#584E40' });
+
+      } else if (step === 2) {
+        // Pembuahan 24 + 23 = 47 Kromosom
+        main.appendChild(svgEl('circle', { cx: 185, cy: 280, r: '62', fill: '#FBF1E8', stroke: '#C86D3B', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 170, y: 280, len: 48, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 200, y: 280, len: 48, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Gamet (24 Kromosom)', x: 185, y: 175, tx: 185, ty: 218, dotColor: '#C86D3B' });
+
+        const plus = svgEl('text', { x: 295, y: 288, 'text-anchor': 'middle', 'font-size': '32', 'font-weight': '700', fill: '#584E40' });
+        plus.textContent = '+';
+        main.appendChild(plus);
+
+        main.appendChild(svgEl('circle', { cx: 395, cy: 280, r: '62', fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.6' }));
+        drawChrom(main, { x: 395, y: 280, len: 48, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Gamet Normal (23)', x: 395, y: 175, tx: 395, ty: 218, dotColor: '#3B7355' });
+
+        main.appendChild(svgEl('line', { x1: 472, y1: 280, x2: 545, y2: 280, stroke: '#584E40', 'stroke-width': '2.6', 'marker-end': 'url(#arr-slate)' }));
+
+        main.appendChild(svgEl('circle', { cx: 635, cy: 280, r: '76', fill: '#EDF2F7', stroke: '#2E5E8A', 'stroke-width': '3' }));
+        drawChrom(main, { x: 604, y: 280, len: 52, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 635, y: 280, len: 52, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 666, y: 280, len: 52, color: '#A84A6B', duplicated: false });
+
+        drawPrecisionLabel(labels, {
+          text: 'Zigot 47 Kromosom (Trisomi 21)',
+          x: 635, y: 412, tx: 635, ty: 356,
+          dotColor: '#2E5E8A', bgColor: '#EDF2F7'
+        });
+
+      } else {
+        // Tahap 4: Trisomi 21 (Sindrom Down) vs Normal
+        main.appendChild(svgEl('rect', { x: 105, y: 120, width: 270, height: 310, rx: 14, fill: '#EEF4EF', stroke: '#3B7355', 'stroke-width': '2.5' }));
+        drawMiniPill(main, { text: 'Kromosom Normal (Total 46)', x: 240, y: 148, bgColor: '#3B7355' });
+        drawChrom(main, { x: 212, y: 275, len: 62, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 268, y: 275, len: 62, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Kromosom No. 21 : 2 Salinan', x: 240, y: 382, tx: 240, ty: 312, dotColor: '#3B7355' });
+
+        main.appendChild(svgEl('rect', { x: 445, y: 120, width: 270, height: 310, rx: 14, fill: '#EDF2F7', stroke: '#2E5E8A', 'stroke-width': '2.5' }));
+        drawMiniPill(main, { text: 'Trisomi 21 / Sindrom Down (47)', x: 580, y: 148, bgColor: '#2E5E8A' });
+        drawChrom(main, { x: 535, y: 275, len: 62, color: '#2E5E8A', duplicated: false });
+        drawChrom(main, { x: 580, y: 275, len: 62, color: '#A84A6B', duplicated: false });
+        drawChrom(main, { x: 625, y: 275, len: 62, color: '#A84A6B', duplicated: false });
+        drawPrecisionLabel(labels, { text: 'Kromosom No. 21 : 3 Salinan', x: 580, y: 382, tx: 625, ty: 312, dotColor: '#2E5E8A' });
+      }
+    }
+
+    // =========================================================================
+    // LOOP ANIMASI HALUS (requestAnimationFrame)
+    // =========================================================================
+    function animate(ts) {
+      if (state.lastTs === null) state.lastTs = ts;
+      const dt = Math.min(0.1, (ts - state.lastTs) / 1000) * state.speed;
+      state.lastTs = ts;
+
+      if (state.isPlaying) {
+        state.animTime += dt;
+        state.stepElapsed += dt;
+
+        if (state.stepElapsed >= BASE_STEP_DURATION) {
+          state.stepElapsed = 0;
+          const len = curSubmode().steps.length;
+          state.stepIdx = (state.stepIdx + 1) % len;
+          syncAllUI();
+        } else {
+          renderSvgCanvas();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAllUI();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
